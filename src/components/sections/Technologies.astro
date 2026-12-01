@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Section from '../ui/Section.astro';
+
+const groups = (await getCollection('stack')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Section
+  id="technologies"
+  title="Technologies"
+  note="What I reach for first, and what I use it for."
+>
+  <div class="grid grid-cols-1 gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-3">
+    {groups.map(({ data: group }) => (
+      <div>
+        <h3 class="mb-3 text-[1.05rem] font-semibold tracking-[-0.01em]">{group.heading}</h3>
+        <ul>
+          {group.items.map((item) => (
+            <li class="stack__row border-line relative flex items-baseline justify-between gap-4 border-t py-[0.85rem] last:border-b">
+              <span class="font-medium">{item.name}</span>
+              <span class="text-muted text-right text-[0.925rem]">{item.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>

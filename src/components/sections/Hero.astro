@@ -1,0 +1,69 @@
+---
+import Button from '../ui/Button.astro';
+import { site } from '../../site.config';
+
+const nameParts = site.name.split(' ');
+---
+
+<section
+  id="top"
+  class="relative overflow-hidden pt-[calc(var(--nav-h)+clamp(4rem,10vw,8rem))] pb-[clamp(4.5rem,9vw,8rem)]"
+  data-hero
+>
+  <canvas
+    class="pointer-events-none absolute inset-0 size-full mask-[linear-gradient(to_bottom,transparent_0,transparent_4.5rem,#000_9rem,#000_35%,transparent_100%)]"
+    aria-hidden="true"
+    data-hero-grid
+  ></canvas>
+
+  <div class="container-page relative">
+    <p
+      class="border-line bg-surface text-muted inline-flex items-center gap-[0.6rem] rounded-full border py-[0.35rem] pr-[0.85rem] pl-[0.7rem] text-[0.875rem]"
+      data-hero-item="status"
+    >
+      <span
+        class="bg-accent after:bg-accent after:animate-ping-soft relative size-2 rounded-full after:absolute after:inset-0 after:rounded-full"
+        aria-hidden="true"
+      ></span>
+      {site.status}
+    </p>
+
+    <h1 class="mt-7 text-[clamp(3.1rem,9.5vw,7.25rem)] leading-[0.98] font-semibold tracking-[-0.05em]">
+      {nameParts.map((part, i) => (
+        <>
+          <span class="mask">
+            <span class="inline-block" style={`--i:${i}`} data-hero-name>
+              {part}
+            </span>
+          </span>{' '}
+        </>
+      ))}
+    </h1>
+
+    <p
+      class="mt-7 text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.3] font-medium tracking-[-0.02em]"
+      style="--i:0"
+      data-hero-item
+    >
+      {site.role}
+    </p>
+    <p
+      class="text-muted mt-2 max-w-[34ch] text-[clamp(1.05rem,1.5vw,1.2rem)]"
+      style="--i:1"
+      data-hero-item
+    >
+      {site.intro}
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3" style="--i:2" data-hero-item>
+      <Button href="#projects">View projects</Button>
+      <Button href="#contact" variant="ghost">
+        Get in touch
+      </Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initHeroGrid } from '../../scripts/hero-grid';
+  initHeroGrid();
+</script>

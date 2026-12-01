@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & {
+  /** Extra text for screen readers, e.g. which project a "Source code" link belongs to. */
+  srContext?: string;
+};
+
+const { class: className, srContext, href, ...rest } = Astro.props;
+const external = typeof href === 'string' && /^https?:\/\//.test(href);
+---
+
+<a
+  href={href}
+  class:list={['link-underline', className]}
+  {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+  {...rest}
+>
+  <slot />
+  {srContext && <span class="sr-only"> {srContext}</span>}
+  {external && <span class="sr-only"> (opens in a new tab)</span>}
+</a>

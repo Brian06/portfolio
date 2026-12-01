@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'ghost';
+type Size = 'md' | 'sm';
+
+type Props = { variant?: Variant; size?: Size } & (
+  ({ href: string } & HTMLAttributes<'a'>) | ({ href?: never } & HTMLAttributes<'button'>)
+);
+
+const { variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
+
+const variants: Record<Variant, string> = {
+  primary:
+    'border-transparent bg-accent text-on-accent hover:bg-[color-mix(in_srgb,var(--accent)_86%,var(--fg))]',
+  ghost: 'border-line bg-surface text-fg hover:border-accent',
+};
+
+const sizes: Record<Size, string> = {
+  md: 'px-5 py-3',
+  sm: 'px-[0.95rem] py-2 text-[0.9rem]',
+};
+
+const classes = [
+  'inline-flex items-center justify-center gap-2 rounded-control border font-medium leading-[1.2] cursor-pointer',
+  'transition-[background-color,border-color,translate] duration-250 ease-out-quint active:translate-y-px',
+  variants[variant],
+  sizes[size],
+  className,
+];
+---
+
+{'href' in rest && rest.href !== undefined ? (
+  <a class:list={classes} {...(rest as HTMLAttributes<'a'>)}>
+    <slot />
+  </a>
+) : (
+  <button type="button" class:list={classes} {...(rest as HTMLAttributes<'button'>)}>
+    <slot />
+  </button>
+)}

@@ -1,0 +1,112 @@
+---
+import Button from '../ui/Button.astro';
+import { nav, site } from '../../site.config';
+
+const iconBtn =
+  'inline-flex size-9 items-center justify-center rounded-control border border-line bg-surface text-fg cursor-pointer transition-colors duration-250 hover:border-accent';
+---
+
+<header
+  class="nav fixed inset-x-0 top-0 z-50 border-b border-transparent pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,backdrop-filter] duration-300"
+  data-nav
+>
+  <div class="container-page h-nav flex items-center justify-between gap-6">
+    <a
+      class="font-semibold tracking-[-0.02em] whitespace-nowrap"
+      href="#top"
+      aria-label={`${site.name}, back to top`}
+    >
+      {site.name}
+    </a>
+
+    <nav
+      id="menu"
+      aria-label="Primary"
+      class="nav__menu max-md:border-line mx-auto max-md:absolute max-md:inset-x-0 max-md:top-full max-md:m-0 max-md:border-b max-md:bg-[color-mix(in_srgb,var(--bg)_96%,transparent)] max-md:px-gutter max-md:pt-2 max-md:pb-5 max-md:backdrop-blur-[14px]"
+    >
+      <ul class="relative flex gap-1 max-md:flex-col max-md:gap-0" data-nav-list>
+        {nav.map((item) => (
+          <li>
+            <a
+              class="text-muted hover:text-fg focus-visible:text-fg aria-[current=true]:text-fg max-md:border-line block px-[0.85rem] py-2 text-[0.95rem] transition-colors duration-250 max-md:border-b max-md:px-0 max-md:py-[0.85rem] max-md:text-[1.05rem]"
+              href={`#${item.id}`}
+              data-nav-link
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li
+          class="bg-accent absolute bottom-[-1px] left-0 h-0.5 w-0 rounded-xs opacity-0 max-md:hidden"
+          aria-hidden="true"
+          data-nav-indicator
+        ></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button class={iconBtn} type="button" aria-label="Switch theme" data-theme-toggle>
+        <svg
+          class="hidden dark:block"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg
+          class="block dark:hidden"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path>
+        </svg>
+      </button>
+
+      <Button href="#contact" size="sm">
+        Contact
+      </Button>
+
+      <button
+        class:list={[iconBtn, 'md:hidden']}
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label="Open menu"
+        data-burger
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 8h16"></path>
+          <path d="M4 16h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { initHeader } from '../../scripts/header';
+  initHeader();
+</script>

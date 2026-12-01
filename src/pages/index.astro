@@ -1,11 +1,36 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/layout/Header.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Projects from '../components/sections/Projects.astro';
+import Experience from '../components/sections/Experience.astro';
+import Technologies from '../components/sections/Technologies.astro';
+import Contact from '../components/sections/Contact.astro';
 ---
 
 <Layout>
-	<Welcome />
+  <Header />
+  <main id="main">
+    <Hero />
+    <About />
+    <Projects />
+    <Experience />
+    <Technologies />
+    <Contact />
+  </main>
 </Layout>
+
+<script>
+  // Scroll-driven motion is the heaviest JS on the page. It is skipped
+  // entirely for reduced motion, and otherwise loaded after first paint.
+  if (document.documentElement.classList.contains('motion')) {
+    const load = () =>
+      import('../scripts/motion')
+        .then((m) => m.initMotion())
+        // If the chunk fails to load, reveal everything rather than leave titles hidden.
+        .catch(() => document.documentElement.classList.remove('motion'));
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 });
+    else setTimeout(load, 200);
+  }
+</script>

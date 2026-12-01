@@ -1,0 +1,41 @@
+[
+  {
+    "id": "northwind-labs",
+    "order": 1,
+    "title": "Senior Interface Engineer",
+    "company": "Northwind Labs",
+    "place": "Remote",
+    "start": 2023,
+    "points": [
+      "Lead the design system used by six product teams, covering tokens, components and documentation.",
+      "Moved the marketing site to Astro and cut the JavaScript it ships by about 70%.",
+      "Run accessibility reviews before each release and train new engineers on them."
+    ]
+  },
+  {
+    "id": "harbor-and-finch",
+    "order": 2,
+    "title": "Frontend Engineer",
+    "company": "Harbor & Finch",
+    "place": "Remote",
+    "start": 2020,
+    "end": 2023,
+    "points": [
+      "Built the customer dashboard used by 40,000 people each month.",
+      "Introduced end-to-end tests with Playwright and brought the release cycle from monthly to weekly."
+    ]
+  },
+  {
+    "id": "studio-alder",
+    "order": 3,
+    "title": "Web Developer",
+    "company": "Studio Alder",
+    "place": "Hybrid",
+    "start": 2018,
+    "end": 2020,
+    "points": [
+      "Delivered more than twenty websites for cultural and non-profit clients.",
+      "Set up a shared component library that cut the time to launch a new site in half."
+    ]
+  }
+]

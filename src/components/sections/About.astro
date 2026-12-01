@@ -1,0 +1,36 @@
+---
+import Section from '../ui/Section.astro';
+
+const facts = [
+  { term: 'Role', detail: 'Senior interface engineer' },
+  { term: 'Experience', detail: '8 years' },
+  { term: 'Focus', detail: 'Design systems, accessibility, motion' },
+  { term: 'Working', detail: 'Remote, flexible overlap' },
+  { term: 'Languages', detail: 'English, Spanish' },
+];
+---
+
+<Section id="about" title="About">
+  <div class="grid grid-cols-1 items-start gap-[clamp(2rem,6vw,6rem)] md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <div class="grid max-w-[60ch] gap-5 text-[clamp(1.05rem,1.4vw,1.2rem)] leading-[1.7]">
+      <p>
+        I design and build interfaces for the web. I care about the point where a layout, a type
+        scale and a few lines of code decide whether a product feels trustworthy.
+      </p>
+      <p class="text-muted">
+        Most of my time goes into design systems, accessible front ends and the small interactions
+        that tell people what just changed. I work closely with designers, product managers and
+        backend engineers, and I write things down so the next person can pick them up.
+      </p>
+    </div>
+
+    <dl>
+      {facts.map(({ term, detail }) => (
+        <div class="border-line grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-t py-[0.9rem] last:border-b">
+          <dt class="text-muted text-[0.925rem]">{term}</dt>
+          <dd class="font-medium">{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Section>

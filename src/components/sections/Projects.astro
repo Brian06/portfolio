@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Section from '../ui/Section.astro';
+import ProjectCard from '../projects/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Section
+  id="projects"
+  title="Personal projects"
+  note="Tools I built for myself and released as open source."
+>
+  <ul class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    {projects.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </ul>
+</Section>
+
+<script>
+  // Spotlight follows the pointer; a CSS variable update per move, no layout work.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    }
+  }
+</script>

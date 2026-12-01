@@ -1,0 +1,36 @@
+[
+  {
+    "id": "front-end",
+    "order": 1,
+    "heading": "Front end",
+    "items": [
+      { "name": "TypeScript", "note": "Everything I write" },
+      { "name": "Astro", "note": "Content sites" },
+      { "name": "React", "note": "Product interfaces" },
+      { "name": "GSAP", "note": "Motion" },
+      { "name": "CSS", "note": "Layout and theming" }
+    ]
+  },
+  {
+    "id": "back-end",
+    "order": 2,
+    "heading": "Back end",
+    "items": [
+      { "name": "Node.js", "note": "APIs and tooling" },
+      { "name": "PostgreSQL", "note": "Primary database" },
+      { "name": "tRPC", "note": "Typed endpoints" },
+      { "name": "Docker", "note": "Local and deploy" }
+    ]
+  },
+  {
+    "id": "design-and-quality",
+    "order": 3,
+    "heading": "Design and quality",
+    "items": [
+      { "name": "Figma", "note": "Design and tokens" },
+      { "name": "Playwright", "note": "End-to-end tests" },
+      { "name": "Storybook", "note": "Component docs" },
+      { "name": "Git", "note": "Daily" }
+    ]
+  }
+]
