@@ -1,6 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
 import Button from '../ui/Button.astro';
 import { nav, site } from '../../site.config';
+
+const hasExperience = (await getCollection('experience')).length > 0;
+const links = nav.filter((item) => item.id !== 'experience' || hasExperience);
 
 const iconBtn =
   'inline-flex size-9 items-center justify-center rounded-control border border-line bg-surface text-fg cursor-pointer transition-colors duration-250 hover:border-accent';
@@ -14,9 +18,9 @@ const iconBtn =
     <a
       class="font-semibold tracking-[-0.02em] whitespace-nowrap"
       href="#top"
-      aria-label={`${site.name}, back to top`}
+      aria-label={`${site.shortName}, back to top`}
     >
-      {site.name}
+      {site.shortName}
     </a>
 
     <nav
@@ -25,7 +29,7 @@ const iconBtn =
       class="nav__menu max-md:border-line mx-auto max-md:absolute max-md:inset-x-0 max-md:top-full max-md:m-0 max-md:border-b max-md:bg-[color-mix(in_srgb,var(--bg)_96%,transparent)] max-md:px-gutter max-md:pt-2 max-md:pb-5 max-md:backdrop-blur-[14px]"
     >
       <ul class="relative flex gap-1 max-md:flex-col max-md:gap-0" data-nav-list>
-        {nav.map((item) => (
+        {links.map((item) => (
           <li>
             <a
               class="text-muted hover:text-fg focus-visible:text-fg aria-[current=true]:text-fg max-md:border-line block px-[0.85rem] py-2 text-[0.95rem] transition-colors duration-250 max-md:border-b max-md:px-0 max-md:py-[0.85rem] max-md:text-[1.05rem]"

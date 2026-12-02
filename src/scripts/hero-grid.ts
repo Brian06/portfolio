@@ -90,7 +90,7 @@ export function initHeroGrid(): void {
   readColors();
   new ResizeObserver(resize).observe(canvas);
 
-  // Recolour when the theme changes, whether by the toggle or the OS.
+  // Recolor when the theme changes, whether by the toggle or the OS.
   const recolor = () => {
     readColors();
     if (reduced) draw(0);

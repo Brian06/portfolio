@@ -15,8 +15,10 @@ const person = {
   jobTitle: site.jobTitle,
   description: site.description,
   url: siteUrl,
-  email: `mailto:${site.email}`,
-  knowsLanguage: site.knowsLanguage,
+  worksFor: { '@type': 'Organization', name: site.company },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: site.education.school },
+  homeLocation: { '@type': 'Country', name: site.location },
+  ...(site.email && { email: `mailto:${site.email}` }),
   knowsAbout: stack.flatMap((group) => group.data.items.map((item) => item.name)),
   ...(sameAs.length > 0 && { sameAs }),
 };

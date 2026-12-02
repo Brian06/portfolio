@@ -18,6 +18,22 @@ const escapeXml = (s: string) => s.replace(/[<>&'"]/g, (c) => `&#${c.charCodeAt(
 
 const font = `'Geist', 'Inter', 'Helvetica Neue', Arial, sans-serif`;
 
+/** Greedy word wrap for SVG text, which has no automatic line breaking. */
+function wrap(text: string, maxChars: number): string[] {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    if (line && `${line} ${word}`.length > maxChars) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
 export function ogSvg(): string {
   const dots: string[] = [];
   for (let x = 30; x < 1200; x += 30) {
@@ -30,16 +46,26 @@ export function ogSvg(): string {
     }
   }
 
+  const status = site.status
+    ? `<rect x="80" y="150" width="${46 + site.status.length * 9.2}" height="40" rx="20" fill="${palette.surface}" stroke="${palette.line}"/>
+  <circle cx="104" cy="170" r="5" fill="${palette.accent}"/>
+  <text x="120" y="176" font-family="${font}" font-size="18" fill="${palette.muted}">${escapeXml(site.status)}</text>`
+    : '';
+  // Long names shrink so they stay inside the 1040px content width.
+  const nameSize = Math.min(128, Math.floor(1040 / (site.name.length * 0.54)));
+
+  const introLines = wrap(site.intro, 64);
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${palette.bg}"/>
   ${dots.join('')}
-  <rect x="80" y="150" width="${46 + site.status.length * 9.2}" height="40" rx="20" fill="${palette.surface}" stroke="${palette.line}"/>
-  <circle cx="104" cy="170" r="5" fill="${palette.accent}"/>
-  <text x="120" y="176" font-family="${font}" font-size="18" fill="${palette.muted}">${escapeXml(site.status)}</text>
-  <text x="76" y="330" font-family="${font}" font-size="128" font-weight="600" letter-spacing="-6" fill="${palette.fg}">${escapeXml(site.name)}</text>
+  ${status}
+  <text x="76" y="330" font-family="${font}" font-size="${nameSize}" font-weight="600" letter-spacing="${-nameSize * 0.045}" fill="${palette.fg}">${escapeXml(site.name)}</text>
   <text x="80" y="400" font-family="${font}" font-size="38" font-weight="500" fill="${palette.fg}">${escapeXml(site.role)}</text>
-  <text x="80" y="450" font-family="${font}" font-size="28" fill="${palette.muted}">${escapeXml(site.intro)}</text>
-  <rect x="80" y="520" width="64" height="4" rx="2" fill="${palette.accent}"/>
+  <text font-family="${font}" font-size="28" fill="${palette.muted}">${introLines
+    .map((line, i) => `<tspan x="80" y="${450 + i * 38}">${escapeXml(line)}</tspan>`)
+    .join('')}</text>
+  <rect x="80" y="${450 + introLines.length * 38 + 10}" width="64" height="4" rx="2" fill="${palette.accent}"/>
 </svg>`;
 }
 

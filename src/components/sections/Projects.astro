@@ -9,7 +9,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 <Section
   id="projects"
   title="Personal projects"
-  note="Tools I built for myself and released as open source."
+  note="Personal projects with the source code available on GitHub."
 >
   <ul class="grid grid-cols-1 gap-5 md:grid-cols-2">
     {projects.map((project) => (

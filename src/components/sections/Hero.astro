@@ -17,16 +17,18 @@ const nameParts = site.name.split(' ');
   ></canvas>
 
   <div class="container-page relative">
-    <p
-      class="border-line bg-surface text-muted inline-flex items-center gap-[0.6rem] rounded-full border py-[0.35rem] pr-[0.85rem] pl-[0.7rem] text-[0.875rem]"
-      data-hero-item="status"
-    >
-      <span
-        class="bg-accent after:bg-accent after:animate-ping-soft relative size-2 rounded-full after:absolute after:inset-0 after:rounded-full"
-        aria-hidden="true"
-      ></span>
-      {site.status}
-    </p>
+    {site.status && (
+      <p
+        class="border-line bg-surface text-muted inline-flex items-center gap-[0.6rem] rounded-full border py-[0.35rem] pr-[0.85rem] pl-[0.7rem] text-[0.875rem]"
+        data-hero-item="status"
+      >
+        <span
+          class="bg-accent after:bg-accent after:animate-ping-soft relative size-2 rounded-full after:absolute after:inset-0 after:rounded-full"
+          aria-hidden="true"
+        ></span>
+        {site.status}
+      </p>
+    )}
 
     <h1 class="mt-7 text-[clamp(3.1rem,9.5vw,7.25rem)] leading-[0.98] font-semibold tracking-[-0.05em]">
       {nameParts.map((part, i) => (
@@ -48,7 +50,7 @@ const nameParts = site.name.split(' ');
       {site.role}
     </p>
     <p
-      class="text-muted mt-2 max-w-[34ch] text-[clamp(1.05rem,1.5vw,1.2rem)]"
+      class="text-muted mt-2 max-w-[52ch] text-[clamp(1.05rem,1.5vw,1.2rem)]"
       style="--i:1"
       data-hero-item
     >

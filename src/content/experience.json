@@ -1,41 +1,116 @@
 [
   {
-    "id": "northwind-labs",
-    "order": 1,
-    "title": "Senior Interface Engineer",
-    "company": "Northwind Labs",
-    "place": "Remote",
-    "start": 2023,
+    "title": "Staff Engineer",
+    "company": "The Lifetime Value Company",
+    "start": "2024-01",
+    "technologies": [
+      "Claude Code",
+      "Cursor",
+      "Zapier",
+      "GitHub Actions",
+      "Docker",
+      "Vite",
+      "React",
+      "Astro",
+      "Tailwind CSS",
+      "Vitest",
+      "Lit",
+      "TypeScript"
+    ],
     "points": [
-      "Lead the design system used by six product teams, covering tokens, components and documentation.",
-      "Moved the marketing site to Astro and cut the JavaScript it ships by about 70%.",
-      "Run accessibility reviews before each release and train new engineers on them."
-    ]
+      "Develop the team's AI harness.",
+      "Serve as tech lead and manage senior engineers.",
+      "Act as product manager of a technical team, as a Product Engineer (since January 2026).",
+      "Develop component libraries.",
+      "Evaluate and research new technologies, and lead knowledge-sharing meetings.",
+      "Have also managed other developers since January 2021 and led different teams as tech lead since January 2022."
+    ],
+    "id": "the-lifetime-value-company-staff-engineer",
+    "order": 1
   },
   {
-    "id": "harbor-and-finch",
-    "order": 2,
-    "title": "Frontend Engineer",
-    "company": "Harbor & Finch",
-    "place": "Remote",
-    "start": 2020,
-    "end": 2023,
+    "title": "Senior Engineer",
+    "company": "The Lifetime Value Company",
+    "start": "2022-01",
+    "end": "2023-12",
+    "technologies": [
+      "JavaScript",
+      "TypeScript",
+      "Bootstrap 4",
+      "GSAP",
+      "Web Components",
+      "Lit",
+      "Jest",
+      "GitHub Actions"
+    ],
     "points": [
-      "Built the customer dashboard used by 40,000 people each month.",
-      "Introduced end-to-end tests with Playwright and brought the release cycle from monthly to weekly."
-    ]
+      "Served as tech lead of a team and managed junior and mid-level engineers.",
+      "Created shared components and A/B tests.",
+      "Evaluated new technologies and led knowledge-sharing meetings.",
+      "Wrote unit tests and created animations."
+    ],
+    "id": "the-lifetime-value-company-senior-engineer",
+    "order": 2
   },
   {
-    "id": "studio-alder",
-    "order": 3,
-    "title": "Web Developer",
-    "company": "Studio Alder",
-    "place": "Hybrid",
-    "start": 2018,
-    "end": 2020,
+    "title": "Mid Engineer",
+    "company": "The Lifetime Value Company",
+    "start": "2021-01",
+    "end": "2021-12",
+    "technologies": ["JavaScript", "jQuery", "GSAP", "Bootstrap 3"],
+    "points": ["Managed junior engineers.", "Created A/B tests and animations.", "Resolved bugs."],
+    "id": "the-lifetime-value-company-mid-engineer",
+    "order": 3
+  },
+  {
+    "title": "Junior Engineer",
+    "company": "The Lifetime Value Company",
+    "start": "2018-08",
+    "end": "2020-12",
+    "technologies": ["JavaScript", "jQuery", "Bootstrap 3"],
+    "points": ["Created A/B tests.", "Resolved bugs."],
+    "id": "the-lifetime-value-company-junior-engineer",
+    "order": 4
+  },
+  {
+    "title": "Junior Full-Stack Developer",
+    "company": "Avantica",
+    "project": "Credit Sesame",
+    "start": "2017-12",
+    "end": "2018-07",
+    "technologies": ["Spring Boot", "Java", "JavaScript", "jQuery"],
     "points": [
-      "Delivered more than twenty websites for cultural and non-profit clients.",
-      "Set up a shared component library that cut the time to launch a new site in half."
-    ]
+      "Developed new features from the backend to the frontend.",
+      "Created demos for users.",
+      "Handled users' credit scores."
+    ],
+    "id": "avantica-credit-sesame-junior-fullstack-developer",
+    "order": 5
+  },
+  {
+    "title": "Junior Frontend Developer",
+    "company": "Avantica",
+    "project": "Agilysys",
+    "start": "2017-08",
+    "end": "2017-12",
+    "technologies": ["AngularJS"],
+    "points": ["Improved and maintained frontend widgets.", "Fixed bugs.", "Wrote unit tests."],
+    "id": "avantica-agilysys-junior-frontend-developer",
+    "order": 6
+  },
+  {
+    "title": "Junior Full-Stack Developer",
+    "company": "Avantica",
+    "project": "Dashboard",
+    "start": "2017-06",
+    "end": "2017-08",
+    "technologies": ["React", "Bootstrap 3", "Node.js", "Express", "Jenkins"],
+    "points": [
+      "Developed the graphical interface.",
+      "Retrieved data from Jenkins and exposed it through endpoints consumed by the frontend.",
+      "Integrated APIs."
+    ],
+    "id": "avantica-dashboard-junior-fullstack-developer",
+    "order": 7
   }
 ]

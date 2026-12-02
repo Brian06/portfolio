@@ -4,7 +4,11 @@ import TextLink from '../ui/TextLink.astro';
 import { site } from '../../site.config';
 
 const year = new Date().getFullYear();
-const footerLinks = [...site.socials, site.cv];
+const footerLinks = [
+  ...site.socials,
+  ...(site.cv ? [{ label: 'Download CV', href: site.cv }] : []),
+];
+const linkedIn = site.socials.find((social) => social.label === 'LinkedIn');
 ---
 
 <section id="contact" aria-labelledby="contact-title" class="border-line border-t py-section">
@@ -15,26 +19,38 @@ const footerLinks = [...site.socials, site.cv];
     >
       <span class="mask">
         <span class="inline-block" data-title>
-          Have a project in mind?
+          Have a project or opportunity in mind?
         </span>
       </span>
     </h2>
     <p class="text-muted mt-5 max-w-[44ch] text-[1.1rem]">
-      Send me a short description and a rough timeline. I reply within two working days.
+      Please send me a brief message describing what you are working on, and I will reply as soon as
+      I can.
     </p>
 
     <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-      <a
-        class="hover:text-accent focus-visible:text-accent bg-[linear-gradient(var(--accent),var(--accent))] bg-size-[100%_2px] bg-bottom-left bg-no-repeat pb-[0.2rem] text-[clamp(1.25rem,3.2vw,2rem)] font-medium tracking-[-0.025em] wrap-anywhere transition-colors duration-250"
-        href={`mailto:${site.email}`}
-        data-mail
-      >
-        {site.email}
-      </a>
-      <Button variant="ghost" data-copy={site.email}>
-        <span data-copy-label>Copy address</span>
-      </Button>
-      <span class="sr-only" role="status" data-copy-status></span>
+      {site.email ? (
+        <>
+          <a
+            class="hover:text-accent focus-visible:text-accent bg-[linear-gradient(var(--accent),var(--accent))] bg-size-[100%_2px] bg-bottom-left bg-no-repeat pb-[0.2rem] text-[clamp(1.25rem,3.2vw,2rem)] font-medium tracking-[-0.025em] wrap-anywhere transition-colors duration-250"
+            href={`mailto:${site.email}`}
+            data-mail
+          >
+            {site.email}
+          </a>
+          <Button variant="ghost" data-copy={site.email}>
+            <span data-copy-label>Copy email address</span>
+          </Button>
+          <span class="sr-only" role="status" data-copy-status></span>
+        </>
+      ) : (
+        linkedIn && (
+          <Button href={linkedIn.href} target="_blank" rel="noopener noreferrer">
+            Contact me on LinkedIn
+            <span class="sr-only"> (opens in a new tab)</span>
+          </Button>
+        )
+      )}
     </div>
 
     <footer class="border-line text-muted mt-[clamp(4rem,9vw,7rem)] flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4 border-t pt-6 text-[0.925rem]">

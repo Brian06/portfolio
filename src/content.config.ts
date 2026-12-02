@@ -5,6 +5,8 @@ import { z } from 'astro/zod';
 /** Placeholder links are allowed as '#' until real URLs exist. */
 const href = z.union([z.url(), z.literal('#'), z.string().startsWith('/')]);
 
+const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Use 'YYYY-MM'");
+
 const projects = defineCollection({
   loader: file('src/content/projects.json'),
   schema: z.object({
@@ -26,10 +28,13 @@ const experience = defineCollection({
     order: z.number().int(),
     title: z.string(),
     company: z.string(),
-    place: z.enum(['Remote', 'Hybrid', 'On-site']),
-    start: z.number().int(),
+    /** Client project, when the role was on assignment. */
+    project: z.string().optional(),
+    /** Month as 'YYYY-MM'. */
+    start: month,
     /** Omit for a current role. */
-    end: z.number().int().optional(),
+    end: month.optional(),
+    technologies: z.array(z.string()).default([]),
     points: z.array(z.string()).min(1),
   }),
 });
@@ -39,7 +44,7 @@ const stack = defineCollection({
   schema: z.object({
     order: z.number().int(),
     heading: z.string(),
-    items: z.array(z.object({ name: z.string(), note: z.string() })).min(1),
+    items: z.array(z.object({ name: z.string(), note: z.string().optional() })).min(1),
   }),
 });
 

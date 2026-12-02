@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   // TODO: replace with the production domain. Canonical URLs, Open Graph
   // tags and the sitemap are all derived from this value.
-  site: 'https://elenamarin.dev',
+  site: 'https://example.com',
   trailingSlash: 'ignore',
 
   integrations: [sitemap()],

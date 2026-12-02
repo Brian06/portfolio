@@ -1,27 +1,42 @@
 /**
  * Single source of truth for personal details, navigation and SEO defaults.
- * Everything marked TODO is a placeholder carried over from the design.
+ * Optional fields left empty are hidden from the page.
  */
 export const site = {
-  name: 'Elena Marín',
-  givenName: 'Elena',
-  familyName: 'Marín',
-  jobTitle: 'Senior interface engineer',
-  role: 'Interface engineer and designer',
-  intro: 'I build fast, accessible interfaces and the design systems behind them.',
+  name: 'Brian Salazar Sanchez',
+  /** Used where the full name is too long, such as the navigation bar. */
+  shortName: 'Brian Salazar',
+  givenName: 'Brian',
+  familyName: 'Salazar Sanchez',
+  jobTitle: 'Staff Engineer',
+  role: 'Staff Engineer, Tech Lead and Product Engineer',
+  company: 'The Lifetime Value Company',
+  yearsOfExperience: 10,
+  location: 'Costa Rica',
+  intro:
+    'Ten years of experience building software and leading engineering teams. Today my focus is tech leadership, AI harnesses and developer tooling.',
   description:
-    'Elena Marín is a senior interface engineer and designer building fast, accessible interfaces and the design systems behind them.',
-  status: 'Available for new projects from January 2027',
-  email: 'hello@elenamarin.dev',
+    'Brian Salazar Sanchez is a Staff Engineer, Tech Lead and Product Engineer with 10 years of experience in software engineering, specializing in tech leadership, AI harnesses and developer tooling.',
+  /** Availability line above the name, e.g. 'Open to new opportunities'. */
+  status: '',
+  /** Public contact address. It will be visible to anyone, including scrapers. */
+  email: 'bsalazarsanchez06@gmail.com',
+  education: {
+    degree: "Bachelor's degree in Software Engineering",
+    school: 'Tecnológico de Costa Rica',
+  },
   locale: 'en_US',
   lang: 'en',
-  knowsLanguage: ['English', 'Spanish'],
   socials: [
-    { label: 'GitHub', href: '#' }, // TODO: profile URL
-    { label: 'LinkedIn', href: '#' }, // TODO: profile URL
+    { label: 'GitHub', href: 'https://github.com/Brian06' },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/brian-salazar-s%C3%A1nchez-610068131/',
+    },
   ],
-  cv: { label: 'Download CV', href: '#' }, // TODO: e.g. '/elena-marin-cv.pdf' in /public
-} as const;
+  /** Path to a file in /public, e.g. '/brian-salazar-cv.pdf'. */
+  cv: '',
+};
 
 export const nav = [
   { id: 'about', label: 'About' },

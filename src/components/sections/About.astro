@@ -1,12 +1,18 @@
 ---
 import Section from '../ui/Section.astro';
+import { site } from '../../site.config';
 
 const facts = [
-  { term: 'Role', detail: 'Senior interface engineer' },
-  { term: 'Experience', detail: '8 years' },
-  { term: 'Focus', detail: 'Design systems, accessibility, motion' },
-  { term: 'Working', detail: 'Remote, flexible overlap' },
-  { term: 'Languages', detail: 'English, Spanish' },
+  { term: 'Role', detail: site.role },
+  { term: 'Company', detail: site.company },
+  { term: 'Experience', detail: `${site.yearsOfExperience} years` },
+  { term: 'Focus', detail: 'Tech leadership, AI harness, developer tooling' },
+  { term: 'Education', detail: `${site.education.degree}, ${site.education.school}` },
+  { term: 'Location', detail: site.location },
+  {
+    term: 'Recognition',
+    detail: 'Core Values Award, Be All In (2025); Department All-Stars, Engineering (2024)',
+  },
 ];
 ---
 
@@ -14,13 +20,19 @@ const facts = [
   <div class="grid grid-cols-1 items-start gap-[clamp(2rem,6vw,6rem)] md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
     <div class="grid max-w-[60ch] gap-5 text-[clamp(1.05rem,1.4vw,1.2rem)] leading-[1.7]">
       <p>
-        I design and build interfaces for the web. I care about the point where a layout, a type
-        scale and a few lines of code decide whether a product feels trustworthy.
+        I am a Staff Engineer with 10 years of experience in software engineering. I began as a
+        junior developer at Avantica in 2017 and joined The Lifetime Value Company in 2018, where I
+        progressed from Junior to Staff Engineer through technical leadership and people management.
       </p>
       <p class="text-muted">
-        Most of my time goes into design systems, accessible front ends and the small interactions
-        that tell people what just changed. I work closely with designers, product managers and
-        backend engineers, and I write things down so the next person can pick them up.
+        My current focus is the AI harness for my team: the tooling and automation that make AI a
+        dependable part of how we build software. I work as a tech lead, manage senior engineers,
+        develop component libraries and evaluate new technologies for the organization.
+      </p>
+      <p class="text-muted">
+        Since January 2026 I have also worked as a Product Engineer, acting as product manager of a
+        technical team so that engineering decisions stay connected to product goals. I have managed
+        developers since 2021 and regularly lead knowledge-sharing sessions.
       </p>
     </div>
 

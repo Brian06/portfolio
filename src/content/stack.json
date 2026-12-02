@@ -4,11 +4,42 @@
     "order": 1,
     "heading": "Front end",
     "items": [
-      { "name": "TypeScript", "note": "Everything I write" },
-      { "name": "Astro", "note": "Content sites" },
-      { "name": "React", "note": "Product interfaces" },
-      { "name": "GSAP", "note": "Motion" },
-      { "name": "CSS", "note": "Layout and theming" }
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "TypeScript"
+      },
+      {
+        "name": "React"
+      },
+      {
+        "name": "Astro"
+      },
+      {
+        "name": "Lit"
+      },
+      {
+        "name": "Web Components"
+      },
+      {
+        "name": "Tailwind CSS"
+      },
+      {
+        "name": "GSAP"
+      },
+      {
+        "name": "Vue"
+      },
+      {
+        "name": "AngularJS"
+      },
+      {
+        "name": "jQuery"
+      },
+      {
+        "name": "Bootstrap"
+      }
     ]
   },
   {
@@ -16,21 +47,58 @@
     "order": 2,
     "heading": "Back end",
     "items": [
-      { "name": "Node.js", "note": "APIs and tooling" },
-      { "name": "PostgreSQL", "note": "Primary database" },
-      { "name": "tRPC", "note": "Typed endpoints" },
-      { "name": "Docker", "note": "Local and deploy" }
+      {
+        "name": "Node.js"
+      },
+      {
+        "name": "Express"
+      },
+      {
+        "name": "Java"
+      },
+      {
+        "name": "Spring Boot"
+      }
     ]
   },
   {
-    "id": "design-and-quality",
+    "id": "tooling-and-ai",
     "order": 3,
-    "heading": "Design and quality",
+    "heading": "Tooling and AI",
     "items": [
-      { "name": "Figma", "note": "Design and tokens" },
-      { "name": "Playwright", "note": "End-to-end tests" },
-      { "name": "Storybook", "note": "Component docs" },
-      { "name": "Git", "note": "Daily" }
+      {
+        "name": "Claude Code"
+      },
+      {
+        "name": "Cursor"
+      },
+      {
+        "name": "Zapier"
+      },
+      {
+        "name": "GitHub Actions"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "Vite"
+      },
+      {
+        "name": "Vitest"
+      },
+      {
+        "name": "Jest"
+      },
+      {
+        "name": "Playwright"
+      },
+      {
+        "name": "Jenkins"
+      },
+      {
+        "name": "Git"
+      }
     ]
   }
 ]

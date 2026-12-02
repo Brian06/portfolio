@@ -1,43 +1,13 @@
 [
   {
-    "id": "tidewater",
+    "id": "know-twice",
     "order": 1,
-    "title": "Tidewater",
-    "description": "Open-source dashboard for coastal sensor data. It turns raw tide, temperature and salinity readings into charts that town councils can read without training.",
+    "title": "Know TWICE",
+    "description": "An unofficial fan website for the K-pop group TWICE, featuring member profiles, a filterable discography, streaming links and structured data for search.",
     "featured": true,
-    "art": "chart",
-    "tags": ["Astro", "TypeScript", "D3", "PostgreSQL"],
-    "source": "#",
-    "live": "#"
-  },
-  {
-    "id": "cadence",
-    "order": 2,
-    "title": "Cadence",
-    "description": "Command-line tool that reads a repository and writes a weekly changelog, grouped by feature and written in plain language.",
-    "art": "terminal",
-    "tags": ["Node.js", "TypeScript"],
-    "source": "#",
-    "live": "#"
-  },
-  {
-    "id": "tokenfold",
-    "order": 3,
-    "title": "Tokenfold",
-    "description": "Compiles design tokens from Figma variables into CSS, Swift and Kotlin, so web and mobile stay in step.",
     "art": "tiles",
-    "tags": ["TypeScript", "Figma API"],
-    "source": "#",
-    "live": "#"
-  },
-  {
-    "id": "quiet-hours",
-    "order": 4,
-    "title": "Quiet Hours",
-    "description": "Booking tool for small guesthouses with a calendar that works on a phone, offline, at the front desk.",
-    "art": "calendar",
-    "tags": ["React", "tRPC", "SQLite"],
-    "source": "#",
-    "live": "#"
+    "tags": ["Astro", "TypeScript", "Tailwind CSS", "Preact"],
+    "source": "https://github.com/Brian06/know-twice",
+    "live": "https://www.knowtwice.com/"
   }
 ]
