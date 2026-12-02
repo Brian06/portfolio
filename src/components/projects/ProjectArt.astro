@@ -22,14 +22,14 @@ const bars = [38, 56, 44, 72, 62, 90, 78, 104, 92, 120, 110, 138].map((h, i) => 
 const linePath = bars.map((b, i) => `${i ? 'L' : 'M'}${b.x + 12} ${b.y}`).join(' ');
 
 // terminal: line widths and their tone
-const termLines: Array<[width: number, tone: 'fg' | 'muted' | 'accent']> = [
-  [240, 'fg'],
+const termLines: Array<[width: number, tone: 'ink' | 'muted' | 'route']> = [
+  [240, 'ink'],
   [360, 'muted'],
   [300, 'muted'],
-  [180, 'accent'],
+  [180, 'route'],
   [340, 'muted'],
   [270, 'muted'],
-  [120, 'accent'],
+  [120, 'route'],
 ];
 
 // tiles: 5×3 swatch grid; opacities rotate per row, a few are pills
@@ -63,7 +63,7 @@ const cells = weeks.flatMap((week, r) =>
   {kind === 'chart' && (
     <>
       {[150, 210, 270, 330].map((y) => (
-        <line x1="40" x2="600" y1={y} y2={y} stroke="var(--line)" stroke-width="1" />
+        <line x1="40" x2="600" y1={y} y2={y} stroke="var(--line-strong)" stroke-width="1" />
       ))}
       {bars.map((b) => (
         <rect
@@ -73,7 +73,7 @@ const cells = weeks.flatMap((week, r) =>
           width="24"
           height={b.h}
           rx="3"
-          fill="var(--accent)"
+          fill="var(--route)"
           fill-opacity="0.28"
         />
       ))}
@@ -81,7 +81,7 @@ const cells = weeks.flatMap((week, r) =>
         data-art="line"
         d={linePath}
         fill="none"
-        stroke="var(--accent)"
+        stroke="var(--route)"
         stroke-width="3"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -91,7 +91,7 @@ const cells = weeks.flatMap((week, r) =>
   {kind === 'terminal' && (
     <>
       {[56, 78, 100].map((cx) => (
-        <circle cx={cx} cy="52" r="6" fill="var(--line)" />
+        <circle cx={cx} cy="52" r="6" fill="var(--line-strong)" />
       ))}
       {termLines.map(([width, tone], i) => {
         const y = 110 + i * 38;
@@ -100,7 +100,7 @@ const cells = weeks.flatMap((week, r) =>
             <path
               d={`M56 ${y + 2} l8 6 l-8 6`}
               fill="none"
-              stroke="var(--accent)"
+              stroke="var(--route)"
               stroke-width="2.5"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -129,7 +129,7 @@ const cells = weeks.flatMap((week, r) =>
         width="76"
         height="68"
         rx={t.rx}
-        fill="var(--accent)"
+        fill="var(--route)"
         fill-opacity={t.opacity}
       />
     ))}
@@ -142,7 +142,7 @@ const cells = weeks.flatMap((week, r) =>
           text-anchor="middle"
           font-size="14"
           fill="var(--muted)"
-          style="font-family: var(--font-sans)"
+          style="font-family: var(--text)"
         >
           {d}
         </text>
@@ -155,7 +155,7 @@ const cells = weeks.flatMap((week, r) =>
           width="56"
           height="38"
           rx="8"
-          fill={cell.on ? 'var(--accent)' : 'var(--line)'}
+          fill={cell.on ? 'var(--route)' : 'var(--line-strong)'}
           fill-opacity={cell.on ? 0.85 : 1}
         />
       ))}

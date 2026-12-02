@@ -1,36 +1,61 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/layout/Header.astro';
+import Mascot from '../components/route/Mascot.astro';
+import MascotPlayful from '../components/route/MascotPlayful.astro';
 import Hero from '../components/sections/Hero.astro';
 import About from '../components/sections/About.astro';
-import Projects from '../components/sections/Projects.astro';
 import Experience from '../components/sections/Experience.astro';
+import Projects from '../components/sections/Projects.astro';
 import Technologies from '../components/sections/Technologies.astro';
 import Contact from '../components/sections/Contact.astro';
+
+// Which Pip walks the route: 'formal' (current) or 'playful' (the rounder one).
+const MASCOT = 'formal' as 'formal' | 'playful';
 ---
 
 <Layout>
   <Header />
-  <main id="main">
+  <!--
+    The route: one line draws itself down the page as you scroll, through
+    every [data-stop] in document order. Sections alternate between the
+    right and left rails (the `side` of each Stage), so keep that alternation
+    when reordering them, along with `nav` in site.config.ts and POSES in
+    route.ts.
+  -->
+  <main id="main" class="relative" data-journey>
+    <svg
+      class="pointer-events-none absolute top-0 left-0 z-1 overflow-visible"
+      aria-hidden="true"
+      focusable="false"
+      data-route
+    >
+      <path
+        class="fill-none stroke-line-strong"
+        stroke-width="1.5"
+        stroke-dasharray="2 7"
+        stroke-linecap="round"
+        data-route-plan
+      ></path>
+      <path
+        class="fill-none stroke-route"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        data-route-done
+      ></path>
+    </svg>
+    {MASCOT === 'playful' ? <MascotPlayful /> : <Mascot />}
+
     <Hero />
     <About />
-    <Projects />
     <Experience />
+    <Projects />
     <Technologies />
     <Contact />
   </main>
 </Layout>
 
 <script>
-  // Scroll-driven motion is the heaviest JS on the page. It is skipped
-  // entirely for reduced motion, and otherwise loaded after first paint.
-  if (document.documentElement.classList.contains('motion')) {
-    const load = () =>
-      import('../scripts/motion')
-        .then((m) => m.initMotion())
-        // If the chunk fails to load, reveal everything rather than leave titles hidden.
-        .catch(() => document.documentElement.classList.remove('motion'));
-    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 });
-    else setTimeout(load, 200);
-  }
+  import '../scripts/route';
 </script>

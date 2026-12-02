@@ -1,0 +1,243 @@
+---
+// Playful Pip (saved). The first, rounder version of the mascot with a
+// sprout and rosy cheeks. To use it, set MASCOT to "playful" in src/pages/index.astro.
+//
+// Pip, the traveller who walks the route. An original character: a small
+// round explorer with a sprout on its head. Each prop is a pose the motion
+// script switches to as Pip reaches a section.
+//
+// Drawn on a 64 × 64 grid with the body centred at (32, 34).
+---
+
+<!-- The outer element carries Pip's position on the route; the inner one
+     carries GSAP's hop, tilt and pop-in, so the two never fight. -->
+<div
+  class="pointer-events-none invisible absolute top-0 left-0 z-4 -mt-[calc(var(--m-size)*0.55)] -ml-[calc(var(--m-size)*0.5)] size-(--m-size) [--m-cheek:#ff8fa3] [--m-heart:#f2617a] [--m-ink:#0f172a] [--m-leaf:#3fae7a] [--m-paper:#ffffff] [--m-shade:color-mix(in_srgb,var(--route)_68%,#0f172a)] [--m-size:60px] [--m-steel:#98a1b3] max-md:[--m-size:44px] data-placed:visible"
+  aria-hidden="true"
+  data-mascot
+>
+  <div class="size-full motion:opacity-0" data-mascot-inner>
+    <svg class="block size-full overflow-visible" viewBox="0 0 64 64" focusable="false">
+      <g data-m-all>
+        <!-- Sprout -->
+        <g data-m-sprout>
+          <path
+            class="fill-none stroke-(--m-leaf)"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            d="M32 18 C32 14 31 12 32 9"
+          ></path>
+          <path
+            class="fill-(--m-leaf)"
+            d="M32 12 C28 7 23.5 9 24.5 12.5 C27.5 13.8 30.5 13 32 12 Z"
+          ></path>
+          <path
+            class="fill-(--m-leaf)"
+            d="M32 10.5 C35 7 39 8 38.4 10.8 C36 12 33.6 11.6 32 10.5 Z"
+          ></path>
+        </g>
+
+        <!-- Feet sit behind the body so only the toes show -->
+        <ellipse
+          class="fill-(--m-shade)"
+          data-m-foot="l"
+          cx="25"
+          cy="50.5"
+          rx="5.6"
+          ry="3.4"
+        ></ellipse>
+        <ellipse
+          class="fill-(--m-shade)"
+          data-m-foot="r"
+          cx="39"
+          cy="50.5"
+          rx="5.6"
+          ry="3.4"
+        ></ellipse>
+
+        <g data-m-body>
+          <circle class="fill-route" cx="32" cy="34" r="17"></circle>
+          <ellipse class="fill-white opacity-[0.18]" cx="32" cy="40" rx="10.5" ry="8"></ellipse>
+          <circle class="fill-(--m-cheek) opacity-45" cx="20.5" cy="36.5" r="2.6"></circle>
+          <circle class="fill-(--m-cheek) opacity-45" cx="43.5" cy="36.5" r="2.6"></circle>
+
+          <g data-m-eyes>
+            <ellipse class="fill-white" cx="26" cy="30" rx="3.7" ry="4.3"></ellipse>
+            <ellipse class="fill-white" cx="38" cy="30" rx="3.7" ry="4.3"></ellipse>
+            <g data-m-pupils>
+              <circle class="fill-(--m-ink)" cx="26.4" cy="30.6" r="2.1"></circle>
+              <circle class="fill-(--m-ink)" cx="38.4" cy="30.6" r="2.1"></circle>
+              <circle class="fill-white" cx="27.3" cy="29.5" r="0.7"></circle>
+              <circle class="fill-white" cx="39.3" cy="29.5" r="0.7"></circle>
+            </g>
+          </g>
+          <path
+            class="fill-none stroke-(--m-ink)"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            d="M28.5 37.2 Q32 40.2 35.5 37.2"
+          ></path>
+        </g>
+
+        <!-- Props. Only the current pose is visible. -->
+        <g class="opacity-0" data-prop="mug">
+          <path
+            class="fill-none stroke-(--m-steel)"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            data-m-steam
+            d="M45.5 34 q-2 -3 0 -6"
+          ></path>
+          <path
+            class="fill-none stroke-(--m-steel)"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            data-m-steam
+            d="M48.5 34 q2 -3 0 -6"
+          ></path>
+          <rect
+            class="fill-(--m-paper) stroke-(--m-ink)"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+            x="42.5"
+            y="36.5"
+            width="9.5"
+            height="10.5"
+            rx="2"
+          ></rect>
+          <path
+            class="fill-none stroke-(--m-ink)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M52 39 q4 0 4 3 q0 3 -4 3"
+          ></path>
+          <ellipse class="fill-[#7a4b2a]" cx="47.25" cy="37.4" rx="3.6" ry="0.9"></ellipse>
+        </g>
+
+        <g class="opacity-0" data-prop="book">
+          <path
+            class="fill-(--m-paper) stroke-(--m-ink)"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+            d="M32 41.5 Q25 38.5 18.5 40.5 L18.5 51 Q25 49 32 52 Z"
+          ></path>
+          <path
+            class="fill-(--m-paper) stroke-(--m-ink)"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+            d="M32 41.5 Q39 38.5 45.5 40.5 L45.5 51 Q39 49 32 52 Z"
+          ></path>
+          <path
+            class="fill-none stroke-(--m-steel)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21.5 43.5 h7 M21.5 46 h7 M21.5 48.5 h5 M35.5 43.5 h7 M35.5 46 h7 M35.5 48.5 h6"
+          ></path>
+          <path
+            class="fill-(--m-paper) stroke-(--m-ink)"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+            data-m-page
+            d="M32 41.5 Q39 38.5 45.5 40.5 L45.5 51 Q39 49 32 52 Z"
+          ></path>
+        </g>
+
+        <g class="opacity-0" data-prop="laptop">
+          <rect class="fill-(--m-ink)" x="14" y="34" width="36" height="19" rx="2.5"></rect>
+          <rect
+            class="fill-[#7c9bff]"
+            data-m-code
+            x="18"
+            y="38"
+            width="13"
+            height="1.9"
+            rx="0.95"
+          ></rect>
+          <rect
+            class="fill-(--m-leaf)"
+            data-m-code
+            x="21"
+            y="42"
+            width="18"
+            height="1.9"
+            rx="0.95"
+          ></rect>
+          <rect
+            class="fill-[#f2a541]"
+            data-m-code
+            x="21"
+            y="46"
+            width="11"
+            height="1.9"
+            rx="0.95"
+          ></rect>
+          <rect class="fill-white" data-m-caret x="34" y="45.6" width="1.4" height="2.8"></rect>
+          <path class="fill-(--m-steel)" d="M10 53 H54 L51 57.5 H13 Z"></path>
+        </g>
+
+        <g class="opacity-0" data-prop="wrench">
+          <g data-m-gear>
+            <circle
+              class="fill-none stroke-(--m-steel)"
+              stroke-width="3.2"
+              stroke-dasharray="2.1 1.5"
+              cx="13"
+              cy="20"
+              r="4.6"
+            ></circle>
+            <circle class="fill-(--m-steel)" cx="13" cy="20" r="2"></circle>
+          </g>
+          <g data-m-wrench>
+            <rect class="fill-(--m-steel)" x="48.5" y="16" width="3.2" height="15" rx="1.6"></rect>
+            <path class="fill-(--m-steel)" d="M45.2 11.5 a5 5 0 1 0 9.8 0 l-2.6 3.2 h-4.6 z"></path>
+          </g>
+        </g>
+
+        <g class="opacity-0" data-prop="letter">
+          <path
+            class="fill-(--m-heart)"
+            data-m-heart
+            d="M32 35 c-1.6 -2.6 -5 -1.4 -4 1.2 c0.6 1.4 4 3.8 4 3.8 s3.4 -2.4 4 -3.8 c1 -2.6 -2.4 -3.8 -4 -1.2 z"
+          ></path>
+          <rect
+            class="fill-(--m-paper) stroke-(--m-ink)"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+            x="21"
+            y="38.5"
+            width="22"
+            height="14"
+            rx="1.6"
+          ></rect>
+          <path
+            class="fill-none stroke-(--m-ink)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21.5 39.5 L32 46.5 L42.5 39.5"
+          ></path>
+        </g>
+
+        <!-- Hands go last so they hold the props -->
+        <circle
+          class="fill-route stroke-(--m-shade)"
+          stroke-width="1.2"
+          data-m-hand="l"
+          cx="15"
+          cy="38"
+          r="3.7"
+        ></circle>
+        <circle
+          class="fill-route stroke-(--m-shade)"
+          stroke-width="1.2"
+          data-m-hand="r"
+          cx="49"
+          cy="38"
+          r="3.7"
+        ></circle>
+      </g>
+    </svg>
+  </div>
+</div>

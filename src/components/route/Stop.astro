@@ -1,0 +1,37 @@
+---
+// A stop on the route. The route script joins every [data-stop] in page
+// order and sets data-reached once the line gets there.
+import type { Side } from './Leg.astro';
+
+interface Props {
+  /** The rail of the leg the stop belongs to. */
+  side: Side;
+  /** point: a job or project · section: a section title or the start · end: the finish */
+  kind?: 'point' | 'section' | 'end';
+  /** Vertical position within the parent, e.g. `top-1/2`. */
+  class?: string;
+}
+
+const { side, kind = 'point', class: className } = Astro.props;
+
+const shape = {
+  point: 'size-[13px] rounded-full',
+  section: 'size-[21px] rounded-full data-reached:shadow-[inset_0_0_0_4px_var(--bg)]',
+  end: 'size-5 rotate-45 rounded-[3px]',
+}[kind];
+
+const position =
+  side === 'l'
+    ? '-left-rail -translate-x-1/2'
+    : 'max-md:-left-rail max-md:-translate-x-1/2 md:-right-rail md:translate-x-1/2';
+---
+
+<span
+  class:list={[
+    'absolute z-3 -translate-y-1/2 border-2 border-line-strong bg-bg transition-[border-color,background-color,scale] duration-350 ease-out-quint data-reached:border-route data-reached:bg-route',
+    shape,
+    position,
+    className,
+  ]}
+  data-stop
+></span>

@@ -1,71 +1,111 @@
 ---
+import Leg from '../route/Leg.astro';
+import Stop from '../route/Stop.astro';
 import Button from '../ui/Button.astro';
 import { site } from '../../site.config';
 
-const nameParts = site.name.split(' ');
+const url = new URL('/', Astro.site).href;
+const prompt = site.summary.prompt.replace('{url}', url).replace('{name}', site.name);
+
+// The name and intro animate in CSS so the name (the LCP element) never waits
+// for JavaScript. Pip and the bubble follow from the route script.
+const mask = 'block overflow-hidden pb-[0.08em] -mb-[0.08em]';
+const nameLine = 'block motion:animate-rise-in';
 ---
 
 <section
+  class="relative pt-[calc(var(--nav-h)+clamp(4rem,10vw,8rem))] pb-[clamp(4rem,8vw,6rem)]"
   id="top"
-  class="relative overflow-hidden pt-[calc(var(--nav-h)+clamp(4rem,10vw,8rem))] pb-[clamp(4.5rem,9vw,8rem)]"
   data-hero
 >
   <canvas
-    class="pointer-events-none absolute inset-0 size-full mask-[linear-gradient(to_bottom,transparent_0,transparent_4.5rem,#000_9rem,#000_35%,transparent_100%)]"
+    class="pointer-events-none absolute inset-0 z-0 size-full mask-[linear-gradient(to_bottom,transparent_0,transparent_4.5rem,#000_9rem,#000_45%,transparent_100%)]"
     aria-hidden="true"
-    data-hero-grid
+    data-hero-dots
   ></canvas>
 
-  <div class="container-page relative">
-    {site.status && (
+  <!-- Two columns on larger screens: the introduction on the left, and Pip
+       at the start of the route on the right with its speech bubble. -->
+  <div class="wrap grid grid-cols-1 items-center gap-x-[clamp(2rem,4vw,3.5rem)] gap-y-12 max-md:pl-2 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+    <Leg side="l">
       <p
-        class="border-line bg-surface text-muted inline-flex items-center gap-[0.6rem] rounded-full border py-[0.35rem] pr-[0.85rem] pl-[0.7rem] text-[0.875rem]"
-        data-hero-item="status"
+        class="font-display text-[clamp(1.05rem,1.6vw,1.25rem)] font-semibold text-route motion:animate-fade-up"
+        style="--i:0"
       >
-        <span
-          class="bg-accent after:bg-accent after:animate-ping-soft relative size-2 rounded-full after:absolute after:inset-0 after:rounded-full"
-          aria-hidden="true"
-        ></span>
-        {site.status}
+        {site.role}
       </p>
-    )}
+      <h1
+        class="mt-3 font-display text-[clamp(3.25rem,9vw,7.5rem)] leading-[0.9] font-[750] tracking-[-0.035em]"
+        aria-label={site.name}
+      >
+        <span class={mask} aria-hidden="true">
+          <span class={nameLine} style="--i:0">
+            {site.givenName}
+          </span>
+        </span>
+        <span class={mask} aria-hidden="true">
+          <span class={nameLine} style="--i:1">
+            {site.familyName}
+          </span>
+        </span>
+      </h1>
+      <p
+        class="mt-7 max-w-[30ch] text-[clamp(1.15rem,1.8vw,1.4rem)] leading-normal text-muted motion:animate-fade-up"
+        style="--i:1"
+      >
+        {site.intro}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3 motion:animate-fade-up" style="--i:2">
+        <Button href="#projects">View projects</Button>
+        <Button href="#contact" variant="ghost">
+          Get in touch
+        </Button>
+      </div>
+    </Leg>
 
-    <h1 class="mt-7 text-[clamp(3.1rem,9.5vw,7.25rem)] leading-[0.98] font-semibold tracking-[-0.05em]">
-      {nameParts.map((part, i) => (
-        <>
-          <span class="mask">
-            <span class="inline-block" style={`--i:${i}`} data-hero-name>
-              {part}
-            </span>
-          </span>{' '}
-        </>
-      ))}
-    </h1>
-
-    <p
-      class="mt-7 text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.3] font-medium tracking-[-0.02em]"
-      style="--i:0"
-      data-hero-item
-    >
-      {site.role}
-    </p>
-    <p
-      class="text-muted mt-2 max-w-[52ch] text-[clamp(1.05rem,1.5vw,1.2rem)]"
-      style="--i:1"
-      data-hero-item
-    >
-      {site.intro}
-    </p>
-    <div class="mt-9 flex flex-wrap gap-3" style="--i:2" data-hero-item>
-      <Button href="#projects">View projects</Button>
-      <Button href="#contact" variant="ghost">
-        Get in touch
-      </Button>
-    </div>
+    <Leg side="r" class="max-xl:mt-4">
+      <Stop side="r" kind="section" class="top-[1.6rem]" />
+      <!-- Pip's speech bubble: a prompt visitors can paste into an AI assistant.
+           Its tail points right at Pip, or left on phones where the route keeps left. -->
+      <div
+        class="relative max-w-[34rem] origin-[100%_1.6rem] rounded-2xl border border-line-strong bg-surface px-5 pt-[1.1rem] pb-5 before:absolute before:top-[calc(1.6rem-6px)] before:-right-[7px] before:size-3 before:rotate-45 before:border-t before:border-r before:border-line-strong before:bg-surface motion:opacity-0 max-md:origin-[0%_1.6rem] max-md:before:right-auto max-md:before:-left-[7px] max-md:before:border-0 max-md:before:border-b max-md:before:border-l"
+        data-bubble
+        data-copy-scope
+      >
+        <div
+          class="absolute top-[1.15rem] left-5 hidden gap-[5px] motion:flex"
+          aria-hidden="true"
+          data-bubble-typing
+        >
+          <span class="size-[7px] rounded-full bg-muted opacity-60"></span>
+          <span class="size-[7px] rounded-full bg-muted opacity-60"></span>
+          <span class="size-[7px] rounded-full bg-muted opacity-60"></span>
+        </div>
+        <div class="grid justify-items-start gap-2 motion:opacity-0" data-bubble-content>
+          <p class="font-display text-[1.125rem] leading-[1.3] font-bold tracking-[-0.01em]">
+            {site.summary.title}
+          </p>
+          <p class="text-[0.9375rem] leading-normal text-muted">{site.summary.text}</p>
+          <p
+            class="mt-1 mb-2 justify-self-stretch rounded-[4px_10px_10px_4px] border-l-2 border-route bg-bg px-[0.9rem] py-3 text-[0.875rem] leading-[1.55] select-all"
+            data-copy-text
+          >
+            {prompt}
+          </p>
+          <Button
+            size="sm"
+            data-copy={prompt}
+            data-copy-done="Prompt copied"
+            data-copy-selected="Prompt selected"
+          >
+            <span data-copy-label>Copy prompt</span>
+          </Button>
+          <span class="sr-only" role="status" data-copy-status></span>
+        </div>
+      </div>
+      <p class="mt-4 text-[0.9375rem] text-muted motion:animate-fade-up" style="--i:3">
+        Or scroll to follow the route
+      </p>
+    </Leg>
   </div>
 </section>
-
-<script>
-  import { initHeroGrid } from '../../scripts/hero-grid';
-  initHeroGrid();
-</script>

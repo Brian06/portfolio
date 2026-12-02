@@ -1,0 +1,51 @@
+---
+// A section of the page: one leg of the route with a stop beside its title.
+import Leg, { type Side } from './Leg.astro';
+import Stop from './Stop.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  sub?: string;
+  side: Side;
+  /** The last section: a bigger title and the finish stop. */
+  end?: boolean;
+}
+
+const { id, title, sub, side, end = false } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section
+  id={id}
+  aria-labelledby={titleId}
+  class:list={[
+    'relative scroll-mt-nav pt-[clamp(5rem,11vw,9rem)]',
+    end ? 'pb-10' : 'pb-[clamp(5rem,11vw,9rem)]',
+  ]}
+>
+  <div class="wrap max-md:pl-2">
+    <Leg side={side}>
+      <header
+        class:list={[
+          'relative mb-[clamp(2.5rem,5vw,4rem)]',
+          end ? '[--title-fs:clamp(2.5rem,6.5vw,5rem)]' : '[--title-fs:clamp(2.25rem,5vw,3.75rem)]',
+        ]}
+      >
+        <Stop side={side} kind={end ? 'end' : 'section'} class="top-[calc(var(--title-fs)*0.55)]" />
+        <h2
+          id={titleId}
+          class:list={[
+            'font-display text-(length:--title-fs) leading-[1.08] font-bold tracking-[-0.03em] text-balance',
+            end && 'max-w-[14ch]',
+          ]}
+        >
+          {title}
+        </h2>
+        {sub && <p class="mt-[0.85rem] max-w-[46ch] text-[1.125rem] text-muted">{sub}</p>}
+      </header>
+      <slot />
+    </Leg>
+    <slot name="after" />
+  </div>
+</section>

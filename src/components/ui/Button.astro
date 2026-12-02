@@ -12,18 +12,17 @@ const { variant = 'primary', size = 'md', class: className, ...rest } = Astro.pr
 
 const variants: Record<Variant, string> = {
   primary:
-    'border-transparent bg-accent text-on-accent hover:bg-[color-mix(in_srgb,var(--accent)_86%,var(--fg))]',
-  ghost: 'border-line bg-surface text-fg hover:border-accent',
+    'border-transparent bg-route text-on-route hover:bg-[color-mix(in_srgb,var(--route)_84%,var(--ink))]',
+  ghost: 'border-line-strong text-ink hover:border-route',
 };
 
 const sizes: Record<Size, string> = {
-  md: 'px-5 py-3',
-  sm: 'px-[0.95rem] py-2 text-[0.9rem]',
+  md: 'px-[1.3rem] py-3',
+  sm: 'px-4 py-2 text-[0.9375rem]',
 };
 
 const classes = [
-  'inline-flex items-center justify-center gap-2 rounded-control border font-medium leading-[1.2] cursor-pointer',
-  'transition-[background-color,border-color,translate] duration-250 ease-out-quint active:translate-y-px',
+  'inline-flex cursor-pointer items-center justify-center rounded-full border font-display leading-[1.2] font-semibold transition-[background-color,border-color] duration-200',
   variants[variant],
   sizes[size],
   className,

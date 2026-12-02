@@ -7,16 +7,17 @@ const hasExperience = (await getCollection('experience')).length > 0;
 const links = nav.filter((item) => item.id !== 'experience' || hasExperience);
 
 const iconBtn =
-  'inline-flex size-9 items-center justify-center rounded-control border border-line bg-surface text-fg cursor-pointer transition-colors duration-250 hover:border-accent';
+  'inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface p-0 text-ink transition-[border-color] duration-200 hover:border-route';
 ---
 
+<!-- Turns solid once the page scrolls (data-scrolled) or the menu opens (data-open). -->
 <header
-  class="nav fixed inset-x-0 top-0 z-50 border-b border-transparent pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,backdrop-filter] duration-300"
+  class="group fixed inset-x-0 top-0 z-50 border-b border-transparent pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color] duration-300 data-open:border-line data-open:bg-bg/88 data-open:backdrop-blur-md data-scrolled:border-line data-scrolled:bg-bg/88 data-scrolled:backdrop-blur-md"
   data-nav
 >
-  <div class="container-page h-nav flex items-center justify-between gap-6">
+  <div class="wrap flex h-nav items-center gap-6">
     <a
-      class="font-semibold tracking-[-0.02em] whitespace-nowrap"
+      class="mr-auto font-display font-bold tracking-[-0.01em] whitespace-nowrap"
       href="#top"
       aria-label={`${site.shortName}, back to top`}
     >
@@ -24,15 +25,15 @@ const iconBtn =
     </a>
 
     <nav
+      class="max-lg:invisible max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:-translate-y-2 max-lg:border-b max-lg:border-line max-lg:bg-bg max-lg:px-gutter max-lg:pt-2 max-lg:pb-4 max-lg:opacity-0 max-lg:[transition:opacity_0.25s_ease,translate_0.25s_var(--ease-out-quint),visibility_0s_linear_0.25s] max-lg:group-data-open:visible max-lg:group-data-open:translate-y-0 max-lg:group-data-open:opacity-100 max-lg:group-data-open:delay-0"
       id="menu"
       aria-label="Primary"
-      class="nav__menu max-md:border-line mx-auto max-md:absolute max-md:inset-x-0 max-md:top-full max-md:m-0 max-md:border-b max-md:bg-[color-mix(in_srgb,var(--bg)_96%,transparent)] max-md:px-gutter max-md:pt-2 max-md:pb-5 max-md:backdrop-blur-[14px]"
     >
-      <ul class="relative flex gap-1 max-md:flex-col max-md:gap-0" data-nav-list>
+      <ul class="flex gap-1 max-lg:flex-col max-lg:gap-0">
         {links.map((item) => (
           <li>
             <a
-              class="text-muted hover:text-fg focus-visible:text-fg aria-[current=true]:text-fg max-md:border-line block px-[0.85rem] py-2 text-[0.95rem] transition-colors duration-250 max-md:border-b max-md:px-0 max-md:py-[0.85rem] max-md:text-[1.05rem]"
+              class="relative block px-3 py-[0.45rem] text-[0.9375rem] text-muted transition-colors duration-200 before:absolute before:bottom-0 before:left-1/2 before:size-[5px] before:-translate-x-1/2 before:scale-0 before:rounded-full before:bg-route before:transition-[scale] before:duration-300 before:ease-out-quint hover:text-ink aria-[current=true]:text-ink aria-[current=true]:before:scale-100 max-lg:border-b max-lg:border-line max-lg:px-0 max-lg:py-[0.8rem] max-lg:text-[1.0625rem] max-lg:before:hidden"
               href={`#${item.id}`}
               data-nav-link
             >
@@ -40,16 +41,11 @@ const iconBtn =
             </a>
           </li>
         ))}
-        <li
-          class="bg-accent absolute bottom-[-1px] left-0 h-0.5 w-0 rounded-xs opacity-0 max-md:hidden"
-          aria-hidden="true"
-          data-nav-indicator
-        ></li>
       </ul>
     </nav>
 
     <div class="flex items-center gap-2">
-      <button class={iconBtn} type="button" aria-label="Switch theme" data-theme-toggle>
+      <button class={iconBtn} type="button" data-theme-toggle aria-label="Switch theme">
         <svg
           class="hidden dark:block"
           viewBox="0 0 24 24"
@@ -79,13 +75,11 @@ const iconBtn =
           <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path>
         </svg>
       </button>
-
       <Button href="#contact" size="sm">
         Contact
       </Button>
-
       <button
-        class:list={[iconBtn, 'md:hidden']}
+        class:list={[iconBtn, 'lg:hidden']}
         type="button"
         aria-expanded="false"
         aria-controls="menu"
@@ -102,15 +96,9 @@ const iconBtn =
           stroke-linecap="round"
           aria-hidden="true"
         >
-          <path d="M4 8h16"></path>
-          <path d="M4 16h16"></path>
+          <path d="M4 8h16M4 16h16"></path>
         </svg>
       </button>
     </div>
   </div>
 </header>
-
-<script>
-  import { initHeader } from '../../scripts/header';
-  initHeader();
-</script>

@@ -21,15 +21,22 @@ const props = Astro.props;
         const saved = localStorage.getItem('theme');
         if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
       } catch {}
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('motion');
+        // Safety net: if the page script never starts (failed download, blocked,
+        // or an error), drop the hidden starting states so nothing stays invisible.
+        setTimeout(() => {
+          if (!document.documentElement.hasAttribute('data-ready'))
+            document.documentElement.classList.remove('motion');
+        }, 5000);
+      }
     </script>
     <BaseHead {...props} />
   </head>
   <body>
     <a
+      class="fixed top-3 left-3 z-100 -translate-y-[200%] rounded-md bg-ink px-4 py-2 text-bg focus-visible:translate-y-0"
       href="#main"
-      class="bg-fg text-bg rounded-control fixed top-3 left-3 z-100 -translate-y-[200%] px-4 py-2 focus-visible:translate-y-0"
     >
       Skip to content
     </a>

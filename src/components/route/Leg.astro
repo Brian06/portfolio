@@ -1,0 +1,18 @@
+---
+// One leg of the route: content that sits beside the left or the right rail.
+// On phones every leg keeps to the left, so the route stays out of the way.
+export type Side = 'l' | 'r';
+
+interface Props {
+  side: Side;
+  class?: string;
+}
+
+const { side, class: className } = Astro.props;
+---
+
+<div
+  class:list={['relative z-2', side === 'l' ? 'ml-rail' : 'max-md:ml-rail md:mr-rail', className]}
+>
+  <slot />
+</div>

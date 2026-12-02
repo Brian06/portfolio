@@ -12,7 +12,10 @@ const external = typeof href === 'string' && /^https?:\/\//.test(href);
 
 <a
   href={href}
-  class:list={['link-underline', className]}
+  class:list={[
+    'font-semibold text-route underline decoration-transparent decoration-1 underline-offset-[0.25em] transition-[text-decoration-color] duration-200 hover:decoration-current focus-visible:decoration-current',
+    className,
+  ]}
   {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
   {...rest}
 >

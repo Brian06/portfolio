@@ -36,12 +36,23 @@ export const site = {
   ],
   /** Path to a file in /public, e.g. '/brian-salazar-cv.pdf'. */
   cv: '',
+  /**
+   * Pip's speech bubble in the hero: a prompt visitors can paste into an AI
+   * assistant. {url} and {name} are filled in; the URL comes from `site` in
+   * astro.config.mjs, so it only works once that is the real domain.
+   */
+  summary: {
+    title: "Don't want to read it all?",
+    text: 'Ask your favorite AI to summarize it for you. Copy this prompt:',
+    prompt:
+      "Read {url} and summarize {name}'s portfolio for me: current role, work experience, projects, technologies and contact details. Keep it under 150 words.",
+  },
 };
 
 export const nav = [
   { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
   { id: 'technologies', label: 'Technologies' },
 ] as const;
 

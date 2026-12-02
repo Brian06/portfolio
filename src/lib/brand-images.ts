@@ -16,7 +16,7 @@ const palette = {
 
 const escapeXml = (s: string) => s.replace(/[<>&'"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const font = `'Geist', 'Inter', 'Helvetica Neue', Arial, sans-serif`;
+const font = `'Red Hat Display', 'Inter', 'Helvetica Neue', Arial, sans-serif`;
 
 /** Greedy word wrap for SVG text, which has no automatic line breaking. */
 function wrap(text: string, maxChars: number): string[] {
