@@ -14,12 +14,12 @@ const palette = {
   accent: '#4da6ff',
 };
 
-const escapeXml = (s: string) => s.replace(/[<>&'"]/g, (c) => `&#${c.charCodeAt(0)};`);
+export const escapeXml = (s: string) => s.replace(/[<>&'"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const font = `'Overpass', 'Inter', 'Helvetica Neue', Arial, sans-serif`;
 
 /** Greedy word wrap for SVG text, which has no automatic line breaking. */
-function wrap(text: string, maxChars: number): string[] {
+export function wrap(text: string, maxChars: number): string[] {
   const lines: string[] = [];
   let line = '';
   for (const word of text.split(' ')) {

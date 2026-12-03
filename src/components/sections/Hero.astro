@@ -3,9 +3,10 @@ import Leg from '../route/Leg.astro';
 import Stop from '../route/Stop.astro';
 import Button from '../ui/Button.astro';
 import { site } from '../../site.config';
+import { fillTemplate } from '../../lib/format';
 
 const url = new URL('/', Astro.site).href;
-const prompt = site.summary.prompt.replace('{url}', url).replace('{name}', site.name);
+const prompt = fillTemplate(site.summary.prompt, { url, name: site.name });
 
 // The name and intro animate in CSS so the name (the LCP element) never waits
 // for JavaScript. Pip and the bubble follow from the route script.
