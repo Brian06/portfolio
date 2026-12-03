@@ -3,6 +3,7 @@
     "title": "Staff Engineer",
     "company": "The Lifetime Value Company",
     "start": "2024-01",
+    "leadership": ["Tech lead", "Manages senior engineers", "Product Engineer"],
     "technologies": [
       "Claude Code",
       "Cursor",
@@ -18,9 +19,8 @@
       "TypeScript"
     ],
     "points": [
-      "Develop the team's AI harness.",
-      "Serve as tech lead and manage senior engineers.",
       "Act as product manager of a technical team, as a Product Engineer (since January 2026).",
+      "Develop the team's AI harness.",
       "Develop component libraries.",
       "Evaluate and research new technologies, and lead knowledge-sharing meetings.",
       "Have also managed other developers since January 2021 and led different teams as tech lead since January 2022."
@@ -33,6 +33,7 @@
     "company": "The Lifetime Value Company",
     "start": "2022-01",
     "end": "2023-12",
+    "leadership": ["Tech lead", "Managed junior and mid-level engineers"],
     "technologies": [
       "JavaScript",
       "TypeScript",
@@ -44,7 +45,6 @@
       "GitHub Actions"
     ],
     "points": [
-      "Served as tech lead of a team and managed junior and mid-level engineers.",
       "Created shared components and A/B tests.",
       "Evaluated new technologies and led knowledge-sharing meetings.",
       "Wrote unit tests and created animations."
@@ -57,8 +57,9 @@
     "company": "The Lifetime Value Company",
     "start": "2021-01",
     "end": "2021-12",
+    "leadership": ["Managed junior engineers"],
     "technologies": ["JavaScript", "jQuery", "GSAP", "Bootstrap 3"],
-    "points": ["Managed junior engineers.", "Created A/B tests and animations.", "Resolved bugs."],
+    "points": ["Created A/B tests and animations.", "Resolved bugs."],
     "id": "the-lifetime-value-company-mid-engineer",
     "order": 3
   },
@@ -73,7 +74,7 @@
     "order": 4
   },
   {
-    "title": "Junior Full-Stack Developer",
+    "title": "Junior Engineer",
     "company": "Avantica",
     "project": "Credit Sesame",
     "start": "2017-12",
@@ -88,7 +89,7 @@
     "order": 5
   },
   {
-    "title": "Junior Frontend Developer",
+    "title": "Junior Engineer",
     "company": "Avantica",
     "project": "Agilysys",
     "start": "2017-08",
@@ -99,7 +100,7 @@
     "order": 6
   },
   {
-    "title": "Junior Full-Stack Developer",
+    "title": "Junior Engineer",
     "company": "Avantica",
     "project": "Dashboard",
     "start": "2017-06",

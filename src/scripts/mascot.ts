@@ -62,6 +62,7 @@ export function createMascot(holder: HTMLElement, reduce: boolean) {
       {
         rotation: 7,
         svgOrigin: '32 18',
+        smoothOrigin: false,
         duration: 1.6,
         ease: 'sine.inOut',
         yoyo: true,
@@ -92,6 +93,7 @@ export function createMascot(holder: HTMLElement, reduce: boolean) {
           {
             rotation: 16,
             svgOrigin: '44 32',
+            smoothOrigin: false,
             duration: 0.32,
             ease: 'sine.inOut',
             yoyo: true,
@@ -114,6 +116,7 @@ export function createMascot(holder: HTMLElement, reduce: boolean) {
             x: -2,
             rotation: -12,
             svgOrigin: '47 47',
+            smoothOrigin: false,
             duration: 0.35,
             ease: 'power2.out',
           })
@@ -131,7 +134,13 @@ export function createMascot(holder: HTMLElement, reduce: boolean) {
           .fromTo(
             page,
             { scaleX: 1 },
-            { scaleX: -1, svgOrigin: '32 46', duration: 0.7, ease: 'power2.inOut' },
+            {
+              scaleX: -1,
+              svgOrigin: '32 46',
+              smoothOrigin: false,
+              duration: 0.7,
+              ease: 'power2.inOut',
+            },
           )
           .set(page, { scaleX: 1 });
         // A small nod as Pip reads along.
@@ -141,6 +150,7 @@ export function createMascot(holder: HTMLElement, reduce: boolean) {
           {
             rotation: 2,
             svgOrigin: '32 50',
+            smoothOrigin: false,
             duration: 1.1,
             ease: 'sine.inOut',
             yoyo: true,
@@ -196,6 +206,7 @@ export function createMascot(holder: HTMLElement, reduce: boolean) {
           {
             rotation: 18,
             svgOrigin: '50 31',
+            smoothOrigin: false,
             duration: 0.45,
             ease: 'sine.inOut',
             yoyo: true,
@@ -205,6 +216,7 @@ export function createMascot(holder: HTMLElement, reduce: boolean) {
         gsap.to(q('[data-m-gear]'), {
           rotation: 360,
           svgOrigin: '13 20',
+          smoothOrigin: false,
           duration: 2.4,
           ease: 'none',
           repeat: -1,
@@ -237,13 +249,17 @@ export function createMascot(holder: HTMLElement, reduce: boolean) {
       gsap.to(props[prev], {
         opacity: 0,
         scale: 0.6,
-        transformOrigin: '50% 50%',
+        transformOrigin: '50% 100%',
+        smoothOrigin: false,
         duration: 0.18 * t,
         overwrite: true,
       });
     gsap.fromTo(
       props[next],
-      { opacity: 0, scale: 0.4, transformOrigin: '50% 100%' },
+      // Same origin as the exit, with smoothOrigin off: GSAP otherwise shifts
+      // an SVG element to hide an origin change, and the shift adds up each
+      // time a prop comes back, so the gadgets crept up the page.
+      { opacity: 0, scale: 0.4, x: 0, y: 0, transformOrigin: '50% 100%', smoothOrigin: false },
       {
         opacity: 1,
         scale: 1,

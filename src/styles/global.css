@@ -3,54 +3,74 @@
 
 /* ------------------------------------------------------------------
    Tokens
-   Slate neutrals with one cobalt accent: --route is the trail and
-   everything you can act on. Light is the base; dark applies from the
-   system setting unless the reader chose light, and always when they
-   chose dark. Components use them through Tailwind (bg-surface,
+   The page is drawn as a transit map: a quiet light map with slate ink,
+   and one coloured line per section. Light is the base; dark (a night
+   map) applies from the system setting unless the reader chose light,
+   and always when they chose dark. Components use them through Tailwind (bg-surface,
    text-muted, border-line-strong, fill-route…).
 ------------------------------------------------------------------- */
 :root {
-  --bg: #f6f7f9;
+  --bg: #f6f7f5;
   --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #566074;
-  --line: #e1e5ec;
-  --line-strong: #c3c9d4;
-  --route: #2f55d4;
+  --ink: #18212b;
+  --muted: #56616d;
+  --line: #dde2e5;
+  --line-strong: #b7c0c7;
+  --dot: rgba(24, 33, 43, 0.42);
+
+  /* One colour per line of the map, one line per section. Dark enough to
+     carry text on the light map, except amber, which never carries text. */
+  --l-about: #d4352a;
+  --l-experience: #0067c5;
+  --l-projects: #00813f;
+  --l-technologies: #e8a100;
+  --l-contact: #7b3fa6;
+
+  /* --route is the colour of the line being read. Each section sets it to its
+     own line; outside them it is the Experience blue. */
+  --route: var(--l-experience);
   --on-route: #ffffff;
-  --dot: rgba(15, 23, 42, 0.55);
 
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --rail-gap: clamp(2.25rem, 6vw, 5rem);
-  --nav-h: 4rem;
+  --nav-h: 4.5rem;
   color-scheme: light;
 }
 
+/* The night map */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0a0d13;
-    --surface: #10141c;
-    --ink: #e7eaf0;
-    --muted: #98a1b3;
-    --line: #1f2531;
-    --line-strong: #2e3647;
-    --route: #7c9bff;
-    --on-route: #0a0d13;
-    --dot: rgba(231, 234, 240, 0.5);
+    --bg: #0e1726;
+    --surface: #15203a;
+    --ink: #ecf1f7;
+    --muted: #9daabb;
+    --line: #243249;
+    --line-strong: #3a4a66;
+    --dot: rgba(236, 241, 247, 0.4);
+    --l-about: #ff7466;
+    --l-experience: #4da6ff;
+    --l-projects: #3bd487;
+    --l-technologies: #ffc53d;
+    --l-contact: #c38cf0;
+    --on-route: #0e1726;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #0a0d13;
-  --surface: #10141c;
-  --ink: #e7eaf0;
-  --muted: #98a1b3;
-  --line: #1f2531;
-  --line-strong: #2e3647;
-  --route: #7c9bff;
-  --on-route: #0a0d13;
-  --dot: rgba(231, 234, 240, 0.5);
+  --bg: #0e1726;
+  --surface: #15203a;
+  --ink: #ecf1f7;
+  --muted: #9daabb;
+  --line: #243249;
+  --line-strong: #3a4a66;
+  --dot: rgba(236, 241, 247, 0.4);
+  --l-about: #ff7466;
+  --l-experience: #4da6ff;
+  --l-projects: #3bd487;
+  --l-technologies: #ffc53d;
+  --l-contact: #c38cf0;
+  --on-route: #0e1726;
   color-scheme: dark;
 }
 
@@ -87,9 +107,9 @@
   --color-route: var(--route);
   --color-on-route: var(--on-route);
 
-  /* Self-hosted through Astro's font API (see astro.config.mjs) */
-  --font-display: var(--font-red-hat-display), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-text: var(--font-red-hat-text), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* One family for everything, self-hosted through Astro's font API */
+  --font-display: var(--font-overpass), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-text: var(--font-overpass), system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --spacing-gutter: var(--gutter);
   --spacing-rail: var(--rail-gap);
@@ -146,7 +166,7 @@
     color: var(--ink);
     font-family: var(--font-text);
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

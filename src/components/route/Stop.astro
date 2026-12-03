@@ -1,12 +1,13 @@
 ---
-// A stop on the route. The route script joins every [data-stop] in page
-// order and sets data-reached once the line gets there.
+// A station on the route. The route script joins every [data-stop] in page
+// order and sets data-reached once the line gets there. Stations take the
+// colour of the line they sit on (--route, set by their section).
 import type { Side } from './Leg.astro';
 
 interface Props {
   /** The rail of the leg the stop belongs to. */
   side: Side;
-  /** point: a job or project · section: a section title or the start · end: the finish */
+  /** point: a job or project · section: an interchange at a section title · end: the terminus */
   kind?: 'point' | 'section' | 'end';
   /** Vertical position within the parent, e.g. `top-1/2`. */
   class?: string;
@@ -14,10 +15,12 @@ interface Props {
 
 const { side, kind = 'point', class: className } = Astro.props;
 
+// Like a printed map: a white station ringed in its line's colour, and a
+// bigger interchange ringed in ink where a new section (line) begins.
 const shape = {
-  point: 'size-[13px] rounded-full',
-  section: 'size-[21px] rounded-full data-reached:shadow-[inset_0_0_0_4px_var(--bg)]',
-  end: 'size-5 rotate-45 rounded-[3px]',
+  point: 'size-[17px] border-[3.5px] border-route/35 data-reached:border-route',
+  section: 'size-[26px] border-[4.5px] border-ink/30 data-reached:border-ink',
+  end: 'size-[30px] border-[5px] border-ink/30 data-reached:border-ink data-reached:bg-route',
 }[kind];
 
 const position =
@@ -28,7 +31,7 @@ const position =
 
 <span
   class:list={[
-    'absolute z-3 -translate-y-1/2 border-2 border-line-strong bg-bg transition-[border-color,background-color,scale] duration-350 ease-out-quint data-reached:border-route data-reached:bg-route',
+    'absolute z-3 -translate-y-1/2 rounded-full bg-surface transition-[border-color,background-color] duration-350 ease-out-quint',
     shape,
     position,
     className,

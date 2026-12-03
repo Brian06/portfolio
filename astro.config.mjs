@@ -16,19 +16,11 @@ export default defineConfig({
   // metric-matched fallbacks so the swap from system font causes no layout shift.
   fonts: [
     {
+      // Overpass comes from US highway signage, which suits a page drawn as a transit map.
       provider: fontProviders.fontsource(),
-      name: 'Red Hat Display',
-      cssVariable: '--font-red-hat-display',
-      weights: ['300 900'],
-      styles: ['normal'],
-      subsets: ['latin', 'latin-ext'],
-      fallbacks: ['system-ui', 'sans-serif'],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Red Hat Text',
-      cssVariable: '--font-red-hat-text',
-      weights: ['300 700'],
+      name: 'Overpass',
+      cssVariable: '--font-overpass',
+      weights: ['100 900'],
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['system-ui', 'sans-serif'],

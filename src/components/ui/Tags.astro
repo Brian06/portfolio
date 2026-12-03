@@ -10,7 +10,7 @@ const { items, label = 'Technologies used', class: className } = Astro.props;
 
 <ul class:list={['flex flex-wrap gap-[0.4rem]', className]} aria-label={label}>
   {items.map((item) => (
-    <li class="rounded-full border border-line-strong px-[0.65rem] py-[0.15rem] text-[0.8125rem] leading-[1.6] text-muted">
+    <li class="rounded-[5px] border border-line-strong px-2 pt-[0.2rem] pb-[0.1rem] text-[0.8125rem] leading-[1.6] text-muted">
       {item}
     </li>
   ))}

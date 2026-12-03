@@ -22,12 +22,11 @@ initCopy();
 trackSections(['about', 'experience', 'projects', 'technologies', 'contact']);
 
 const nav = document.querySelector<HTMLElement>('[data-nav]');
-ScrollTrigger.create({
-  start: 8,
-  end: 'max',
-  onToggle: (self) => nav?.toggleAttribute('data-scrolled', self.isActive),
-});
-nav?.toggleAttribute('data-scrolled', window.scrollY > 8);
+// A plain scroll listener: a ScrollTrigger ending at 'max' turned off at the
+// very bottom of the page, leaving the navbar see-through there.
+const markScrolled = () => nav?.toggleAttribute('data-scrolled', window.scrollY > 8);
+window.addEventListener('scroll', markScrolled, { passive: true });
+markScrolled();
 
 /* ------------------------------------------------------------------
    The route
@@ -39,6 +38,7 @@ const journey = document.querySelector<HTMLElement>('[data-journey]');
 const svg = document.querySelector<SVGSVGElement>('[data-route]');
 const plan = svg?.querySelector<SVGPathElement>('[data-route-plan]');
 const done = svg?.querySelector<SVGPathElement>('[data-route-done]');
+const gradient = svg?.querySelector<SVGLinearGradientElement>('[data-route-lines]');
 const mascotEl = document.querySelector<HTMLElement>('[data-mascot]');
 const mascot = mascotEl ? createMascot(mascotEl, reduce) : null;
 const stops = Array.from(document.querySelectorAll<HTMLElement>('[data-stop]'));
@@ -47,6 +47,14 @@ let total = 0;
 let samples: { len: number; y: number }[] = [];
 let stopYs: number[] = [];
 let ready = false;
+
+// Which line (section colour) each stop belongs to, and where the colour
+// changes along the page: at the interchange that starts each new line.
+const stopLines = stops.map(
+  (stop) => stop.closest<HTMLElement>('[data-line]')?.dataset.line ?? 'experience',
+);
+let lineChanges: { y: number; line: string }[] = [];
+let currentLine = '';
 
 // What Pip does in each section, in page order. Keep in step with the
 // section order in src/pages/index.astro.
@@ -81,6 +89,9 @@ function buildRoute() {
     return section ? [{ top: section.getBoundingClientRect().top - box.top, pose }] : [];
   });
 
+  // Like a metro map: straight runs joined by short rounded bends. Between
+  // sections the line crosses to the other rail on one straight diagonal,
+  // in the empty band just above the next stop.
   let d = `M${points[0].x} ${points[0].y}`;
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1];
@@ -89,13 +100,44 @@ function buildRoute() {
       d += ` L${b.x} ${b.y}`;
       continue;
     }
-    // Cross over in the empty band just above the next stop.
     const span = b.y - a.y;
-    const turn = Math.min(170, span * 0.6);
-    const start = b.y - turn - Math.min(40, span * 0.15);
-    d += ` L${a.x} ${start}`;
-    d += ` C${a.x} ${start + turn * 0.55} ${b.x} ${start + turn * 0.45} ${b.x} ${start + turn}`;
+    const turn = Math.min(260, span * 0.6);
+    const y1 = b.y - turn - Math.min(40, span * 0.15);
+    const y2 = y1 + turn;
+    const dx = b.x - a.x;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    const r = Math.min(28, (y1 - a.y) * 0.9, (b.y - y2) * 0.9, len / 3);
+    const ux = (dx / len) * r;
+    const uy = (dy / len) * r;
+    d += ` L${a.x} ${y1 - r} Q${a.x} ${y1} ${a.x + ux} ${y1 + uy}`;
+    d += ` L${b.x - ux} ${y2 - uy} Q${b.x} ${y2} ${b.x} ${y2 + r}`;
     d += ` L${b.x} ${b.y}`;
+  }
+
+  // Colour stops: hard changes where the line reaches a new section's interchange.
+  lineChanges = [];
+  stopLines.forEach((line, i) => {
+    if (i === 0 || line !== stopLines[i - 1])
+      lineChanges.push({ y: i === 0 ? 0 : points[i].y, line });
+  });
+  if (gradient) {
+    const height = Math.max(1, box.height);
+    gradient.setAttribute('y2', String(height));
+    const ns = 'http://www.w3.org/2000/svg';
+    const colourStop = (y: number, line: string) => {
+      const s = document.createElementNS(ns, 'stop');
+      s.setAttribute('offset', String(Math.min(1, Math.max(0, y / height))));
+      s.setAttribute('style', `stop-color: var(--l-${line})`);
+      return s;
+    };
+    gradient.replaceChildren(
+      ...lineChanges.flatMap((change, i) =>
+        i === 0
+          ? [colourStop(0, change.line)]
+          : [colourStop(change.y, lineChanges[i - 1].line), colourStop(change.y, change.line)],
+      ),
+    );
   }
 
   plan.setAttribute('d', d);
@@ -166,6 +208,14 @@ function updateRoute() {
     let pose: Pose = 'wave';
     for (const t of poseTops) if (t.top <= p.y) pose = t.pose;
     mascot.setPose(pose);
+
+    // Pip wears the colour of the line it is travelling on.
+    let line = lineChanges[0]?.line ?? 'experience';
+    for (const change of lineChanges) if (change.y <= p.y + 1) line = change.line;
+    if (line !== currentLine) {
+      currentLine = line;
+      mascotEl?.style.setProperty('--route', `var(--l-${line})`);
+    }
 
     // Walk while the route is moving; lean into the sideways crossings.
     if (lastLen >= 0 && Math.abs(len - lastLen) > 0.3) {

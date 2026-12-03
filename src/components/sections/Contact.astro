@@ -11,6 +11,7 @@ const linkedIn = site.socials.find((social) => social.label === 'LinkedIn');
 
 <Stage
   id="contact"
+  line="contact"
   title="Have a project or opportunity in mind?"
   sub="Please send me a brief message describing what you are working on, and I will reply as soon as I can."
   side="r"
@@ -19,11 +20,13 @@ const linkedIn = site.socials.find((social) => social.label === 'LinkedIn');
   {site.email ? (
     <div class="flex flex-wrap items-center gap-x-5 gap-y-4" data-copy-scope>
       <a
-        class="font-display text-[clamp(1.35rem,3vw,2rem)] font-[650] wrap-anywhere text-route underline decoration-2 underline-offset-[0.2em]"
+        class="font-display text-[clamp(1.15rem,3vw,2.1rem)] font-bold wrap-anywhere text-ink underline decoration-route decoration-[3px] underline-offset-[0.22em] hover:decoration-[5px]"
         href={`mailto:${site.email}`}
         data-copy-text
       >
-        {site.email}
+        {/* If it has to wrap, wrap before the @ rather than mid-word. */}
+        {site.email.split('@')[0]}
+        <wbr />@{site.email.split('@')[1]}
       </a>
       <Button
         variant="ghost"
@@ -56,7 +59,7 @@ const linkedIn = site.socials.find((social) => social.label === 'LinkedIn');
     class="relative z-2 mt-[clamp(5rem,10vw,8rem)] flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line pt-6 text-[0.875rem] text-muted"
   >
     <p>
-      © {year} {site.name}
+      © {year} {site.shortName}
     </p>
     <TextLink href="#top">Back to the start</TextLink>
   </footer>

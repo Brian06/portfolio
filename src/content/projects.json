@@ -6,6 +6,7 @@
     "description": "An unofficial fan website for the K-pop group TWICE, featuring member profiles, a filterable discography, streaming links and structured data for search.",
     "featured": true,
     "art": "tiles",
+    "screenshot": "../assets/projects/know-twice.png",
     "tags": ["Astro", "TypeScript", "Tailwind CSS", "Preact"],
     "source": "https://github.com/Brian06/know-twice",
     "live": "https://www.knowtwice.com/"

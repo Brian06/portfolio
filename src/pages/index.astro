@@ -30,16 +30,32 @@ const MASCOT = 'formal' as 'formal' | 'playful';
       focusable="false"
       data-route
     >
+      <!-- Each section's stretch of the line in its own colour. The route
+           script fills in the colour stops once it knows where sections are. -->
+      <defs>
+        <linearGradient
+          id="route-lines"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="1"
+          data-route-lines
+        ></linearGradient>
+      </defs>
+      <!-- The whole map, faint; then the stretch already travelled, painted in. -->
       <path
-        class="fill-none stroke-line-strong"
-        stroke-width="1.5"
-        stroke-dasharray="2 7"
+        class="fill-none opacity-20 dark:opacity-25"
+        stroke="url(#route-lines)"
+        stroke-width="7"
         stroke-linecap="round"
+        stroke-linejoin="round"
         data-route-plan
       ></path>
       <path
-        class="fill-none stroke-route"
-        stroke-width="3"
+        class="fill-none"
+        stroke="url(#route-lines)"
+        stroke-width="7"
         stroke-linecap="round"
         stroke-linejoin="round"
         data-route-done

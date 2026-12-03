@@ -1,18 +1,23 @@
 ---
-// A section of the page: one leg of the route with a stop beside its title.
+// A section of the page: one line of the map, with an interchange station
+// beside its title. `line` picks the colour; the route script reads it from
+// data-line to paint that stretch of the route.
 import Leg, { type Side } from './Leg.astro';
 import Stop from './Stop.astro';
+
+export type Line = 'about' | 'experience' | 'projects' | 'technologies' | 'contact';
 
 interface Props {
   id: string;
   title: string;
   sub?: string;
   side: Side;
-  /** The last section: a bigger title and the finish stop. */
+  line: Line;
+  /** The last section: a bigger title and the terminus. */
   end?: boolean;
 }
 
-const { id, title, sub, side, end = false } = Astro.props;
+const { id, title, sub, side, line, end = false } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
@@ -23,26 +28,30 @@ const titleId = `${id}-title`;
     'relative scroll-mt-nav pt-[clamp(5rem,11vw,9rem)]',
     end ? 'pb-10' : 'pb-[clamp(5rem,11vw,9rem)]',
   ]}
+  style={`--route: var(--l-${line})`}
+  data-line={line}
 >
   <div class="wrap max-md:pl-2">
     <Leg side={side}>
       <header
         class:list={[
           'relative mb-[clamp(2.5rem,5vw,4rem)]',
-          end ? '[--title-fs:clamp(2.5rem,6.5vw,5rem)]' : '[--title-fs:clamp(2.25rem,5vw,3.75rem)]',
+          end
+            ? '[--title-fs:clamp(2rem,4.6vw,3.5rem)]'
+            : '[--title-fs:clamp(2.4rem,5.5vw,4.25rem)]',
         ]}
       >
-        <Stop side={side} kind={end ? 'end' : 'section'} class="top-[calc(var(--title-fs)*0.55)]" />
+        <Stop side={side} kind={end ? 'end' : 'section'} class="top-[calc(var(--title-fs)*0.5)]" />
         <h2
           id={titleId}
           class:list={[
-            'font-display text-(length:--title-fs) leading-[1.08] font-bold tracking-[-0.03em] text-balance',
-            end && 'max-w-[14ch]',
+            'font-display text-(length:--title-fs) leading-[1.02] font-extrabold tracking-[-0.025em] text-balance',
+            end && 'max-w-[20ch]',
           ]}
         >
           {title}
         </h2>
-        {sub && <p class="mt-[0.85rem] max-w-[46ch] text-[1.125rem] text-muted">{sub}</p>}
+        {sub && <p class="mt-3 max-w-[46ch] text-[1.1875rem] text-muted">{sub}</p>}
       </header>
       <slot />
     </Leg>

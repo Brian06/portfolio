@@ -6,17 +6,17 @@ import sharp from 'sharp';
 import { site } from '../site.config';
 
 const palette = {
-  bg: '#0a0d13',
-  surface: '#10141c',
-  fg: '#e7eaf0',
-  muted: '#98a1b3',
-  line: '#1f2531',
-  accent: '#7c9bff',
+  bg: '#0e1726',
+  surface: '#15203a',
+  fg: '#ecf1f7',
+  muted: '#9daabb',
+  line: '#243249',
+  accent: '#4da6ff',
 };
 
 const escapeXml = (s: string) => s.replace(/[<>&'"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const font = `'Red Hat Display', 'Inter', 'Helvetica Neue', Arial, sans-serif`;
+const font = `'Overpass', 'Inter', 'Helvetica Neue', Arial, sans-serif`;
 
 /** Greedy word wrap for SVG text, which has no automatic line breaking. */
 function wrap(text: string, maxChars: number): string[] {

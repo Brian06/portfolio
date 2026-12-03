@@ -13,7 +13,7 @@ const external = typeof href === 'string' && /^https?:\/\//.test(href);
 <a
   href={href}
   class:list={[
-    'font-semibold text-route underline decoration-transparent decoration-1 underline-offset-[0.25em] transition-[text-decoration-color] duration-200 hover:decoration-current focus-visible:decoration-current',
+    'font-bold text-ink underline decoration-route decoration-2 underline-offset-[0.3em] transition-[text-decoration-thickness] duration-200 hover:decoration-4 focus-visible:decoration-4',
     className,
   ]}
   {...(external && { target: '_blank', rel: 'noopener noreferrer' })}

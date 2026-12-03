@@ -17,7 +17,7 @@ const iconBtn =
 >
   <div class="wrap flex h-nav items-center gap-6">
     <a
-      class="mr-auto font-display font-bold tracking-[-0.01em] whitespace-nowrap"
+      class="mr-auto font-display text-[1.0625rem] font-extrabold tracking-[-0.01em] whitespace-nowrap"
       href="#top"
       aria-label={`${site.shortName}, back to top`}
     >
@@ -29,14 +29,23 @@ const iconBtn =
       id="menu"
       aria-label="Primary"
     >
-      <ul class="flex gap-1 max-lg:flex-col max-lg:gap-0">
+      <!-- A small line map: one station per section, in that section's line colour.
+           The section being read is filled in. -->
+      <ul class="flex max-lg:flex-col">
         {links.map((item) => (
-          <li>
+          <li
+            class="relative lg:before:absolute lg:before:inset-x-0 lg:before:top-[9px] lg:before:h-1 lg:before:bg-route lg:first:before:left-1/2 lg:last:before:right-1/2"
+            style={`--route: var(--l-${item.id})`}
+          >
             <a
-              class="relative block px-3 py-[0.45rem] text-[0.9375rem] text-muted transition-colors duration-200 before:absolute before:bottom-0 before:left-1/2 before:size-[5px] before:-translate-x-1/2 before:scale-0 before:rounded-full before:bg-route before:transition-[scale] before:duration-300 before:ease-out-quint hover:text-ink aria-[current=true]:text-ink aria-[current=true]:before:scale-100 max-lg:border-b max-lg:border-line max-lg:px-0 max-lg:py-[0.8rem] max-lg:text-[1.0625rem] max-lg:before:hidden"
+              class="group/link relative flex items-center gap-3 text-[0.9375rem] font-semibold text-muted transition-colors duration-200 hover:text-ink aria-[current=true]:text-ink max-lg:border-b max-lg:border-line max-lg:py-[0.8rem] max-lg:text-[1.0625rem] lg:flex-col lg:gap-0 lg:px-4 lg:pt-[1.45rem] lg:pb-1 lg:text-[0.875rem]"
               href={`#${item.id}`}
               data-nav-link
             >
+              <span
+                class="size-4 shrink-0 rounded-full border-[3.5px] border-route bg-surface transition-[background-color,scale] duration-300 ease-out-quint group-hover/link:scale-115 group-aria-[current=true]/link:bg-route lg:absolute lg:top-[3px] lg:left-1/2 lg:-translate-x-1/2"
+                aria-hidden="true"
+              ></span>
               {item.label}
             </a>
           </li>

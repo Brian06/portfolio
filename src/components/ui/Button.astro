@@ -11,18 +11,19 @@ type Props = { variant?: Variant; size?: Size } & (
 const { variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
 
 const variants: Record<Variant, string> = {
+  // Signage: solid ink plates, or an ink outline.
   primary:
-    'border-transparent bg-route text-on-route hover:bg-[color-mix(in_srgb,var(--route)_84%,var(--ink))]',
-  ghost: 'border-line-strong text-ink hover:border-route',
+    'border-transparent bg-ink text-bg hover:bg-[color-mix(in_srgb,var(--ink)_82%,var(--route))]',
+  ghost: 'border-ink/25 text-ink hover:border-ink',
 };
 
 const sizes: Record<Size, string> = {
-  md: 'px-[1.3rem] py-3',
+  md: 'px-5 py-3',
   sm: 'px-4 py-2 text-[0.9375rem]',
 };
 
 const classes = [
-  'inline-flex cursor-pointer items-center justify-center rounded-full border font-display leading-[1.2] font-semibold transition-[background-color,border-color] duration-200',
+  'inline-flex cursor-pointer items-center justify-center rounded-[7px] border-2 font-display leading-[1.2] font-bold transition-[background-color,border-color] duration-200',
   variants[variant],
   sizes[size],
   className,
