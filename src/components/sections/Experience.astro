@@ -3,16 +3,10 @@ import { getCollection } from 'astro:content';
 import Stage from '../route/Stage.astro';
 import Stop from '../route/Stop.astro';
 import Tags from '../ui/Tags.astro';
+import { formatMonth } from '../../lib/format';
 
 // A journey runs forwards in time, so the oldest role comes first.
 const jobs = (await getCollection('experience')).sort((a, b) => b.data.order - a.data.order);
-
-const formatMonth = (value: string) =>
-  new Date(`${value}-01T00:00:00Z`).toLocaleDateString('en-US', {
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
 ---
 
 {jobs.length > 0 && (

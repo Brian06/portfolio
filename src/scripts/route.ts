@@ -12,6 +12,17 @@ import {
   token,
 } from './shared';
 import { createMascot, type Pose } from './mascot';
+import {
+  gradientStops,
+  lengthAtY,
+  lineAt,
+  lineChanges as computeLineChanges,
+  routePath,
+  sectionAt,
+  tipScreenY,
+  type LineChange,
+  type Sample,
+} from '../lib/route-geometry';
 
 // The route, Pip, the hero dots and the other page animation.
 
@@ -44,7 +55,7 @@ const mascot = mascotEl ? createMascot(mascotEl, reduce) : null;
 const stops = Array.from(document.querySelectorAll<HTMLElement>('[data-stop]'));
 
 let total = 0;
-let samples: { len: number; y: number }[] = [];
+let samples: Sample[] = [];
 let stopYs: number[] = [];
 let ready = false;
 
@@ -53,7 +64,7 @@ let ready = false;
 const stopLines = stops.map(
   (stop) => stop.closest<HTMLElement>('[data-line]')?.dataset.line ?? 'experience',
 );
-let lineChanges: { y: number; line: string }[] = [];
+let lineChanges: LineChange[] = [];
 let currentLine = '';
 
 // What Pip does in each section, in page order. Keep in step with the
@@ -66,7 +77,7 @@ const POSES: { id: string; pose: Pose }[] = [
   { id: 'technologies', pose: 'wrench' },
   { id: 'contact', pose: 'letter' },
 ];
-let poseTops: { top: number; pose: Pose }[] = [];
+let poseTops: { top: number; value: Pose }[] = [];
 let lastLen = -1;
 let stillTimer: number | undefined;
 
@@ -86,57 +97,24 @@ function buildRoute() {
   // Pip changes activity as it crosses into each section.
   poseTops = POSES.flatMap(({ id, pose }) => {
     const section = document.getElementById(id);
-    return section ? [{ top: section.getBoundingClientRect().top - box.top, pose }] : [];
+    return section ? [{ top: section.getBoundingClientRect().top - box.top, value: pose }] : [];
   });
 
-  // Like a metro map: straight runs joined by short rounded bends. Between
-  // sections the line crosses to the other rail on one straight diagonal,
-  // in the empty band just above the next stop.
-  let d = `M${points[0].x} ${points[0].y}`;
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1];
-    const b = points[i];
-    if (Math.abs(a.x - b.x) < 1) {
-      d += ` L${b.x} ${b.y}`;
-      continue;
-    }
-    const span = b.y - a.y;
-    const turn = Math.min(260, span * 0.6);
-    const y1 = b.y - turn - Math.min(40, span * 0.15);
-    const y2 = y1 + turn;
-    const dx = b.x - a.x;
-    const dy = y2 - y1;
-    const len = Math.hypot(dx, dy);
-    const r = Math.min(28, (y1 - a.y) * 0.9, (b.y - y2) * 0.9, len / 3);
-    const ux = (dx / len) * r;
-    const uy = (dy / len) * r;
-    d += ` L${a.x} ${y1 - r} Q${a.x} ${y1} ${a.x + ux} ${y1 + uy}`;
-    d += ` L${b.x - ux} ${y2 - uy} Q${b.x} ${y2} ${b.x} ${y2 + r}`;
-    d += ` L${b.x} ${b.y}`;
-  }
+  const d = routePath(points);
 
   // Colour stops: hard changes where the line reaches a new section's interchange.
-  lineChanges = [];
-  stopLines.forEach((line, i) => {
-    if (i === 0 || line !== stopLines[i - 1])
-      lineChanges.push({ y: i === 0 ? 0 : points[i].y, line });
-  });
+  lineChanges = computeLineChanges(stopYs, stopLines);
   if (gradient) {
     const height = Math.max(1, box.height);
     gradient.setAttribute('y2', String(height));
     const ns = 'http://www.w3.org/2000/svg';
-    const colourStop = (y: number, line: string) => {
-      const s = document.createElementNS(ns, 'stop');
-      s.setAttribute('offset', String(Math.min(1, Math.max(0, y / height))));
-      s.setAttribute('style', `stop-color: var(--l-${line})`);
-      return s;
-    };
     gradient.replaceChildren(
-      ...lineChanges.flatMap((change, i) =>
-        i === 0
-          ? [colourStop(0, change.line)]
-          : [colourStop(change.y, lineChanges[i - 1].line), colourStop(change.y, change.line)],
-      ),
+      ...gradientStops(lineChanges, height).map(({ offset, line }) => {
+        const s = document.createElementNS(ns, 'stop');
+        s.setAttribute('offset', String(offset));
+        s.setAttribute('style', `stop-color: var(--l-${line})`);
+        return s;
+      }),
     );
   }
 
@@ -155,49 +133,21 @@ function buildRoute() {
   updateRoute();
 }
 
-function lengthAtY(y: number) {
-  if (!samples.length) return 0;
-  if (y <= samples[0].y) return 0;
-  if (y >= samples[samples.length - 1].y) return total;
-  let lo = 0;
-  let hi = samples.length - 1;
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
-    if (samples[mid].y < y) lo = mid;
-    else hi = mid;
-  }
-  const a = samples[lo];
-  const b = samples[hi];
-  const t = b.y === a.y ? 0 : (y - a.y) / (b.y - a.y);
-  return a.len + (b.len - a.len) * t;
-}
-
 function updateRoute() {
   if (!ready || !journey || !done) return;
 
-  // Where the tip of the line sits on screen, measured from the top:
-  // - at the top of the page it waits at the start stop, wherever that is;
-  // - over the first screen of scrolling it eases down to just below the middle;
-  // - over the last screen it adjusts so the line always reaches the final
-  //   stop when the page is scrolled to the bottom.
   const top = journey.getBoundingClientRect().top;
-  const vh = window.innerHeight;
-  const scroll = window.scrollY;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-  const mid = vh * 0.6;
-  const first = stopYs[0] ?? 0;
-  const last = stopYs[stopYs.length - 1] ?? 0;
-
-  const atStart = Math.min(mid, first);
-  // top + scroll is where the route starts on the page, so this is the
-  // screen height the tip needs at full scroll to sit on the last stop.
-  const atEnd = Math.max(mid, last + 4 + (top + scroll) - maxScroll);
-  let offset = atStart + (mid - atStart) * Math.min(1, scroll / vh);
-  const nearEnd = (scroll - (maxScroll - vh)) / vh;
-  if (nearEnd > 0) offset += (atEnd - offset) * Math.min(1, nearEnd);
+  const offset = tipScreenY({
+    vh: window.innerHeight,
+    scroll: window.scrollY,
+    maxScroll: document.documentElement.scrollHeight - window.innerHeight,
+    top,
+    first: stopYs[0] ?? 0,
+    last: stopYs[stopYs.length - 1] ?? 0,
+  });
 
   const tipY = reduce ? Infinity : offset - top;
-  const len = reduce ? total : lengthAtY(tipY);
+  const len = reduce ? total : lengthAtY(samples, total, tipY);
 
   done.style.strokeDashoffset = `${total - len}`;
   const p = done.getPointAtLength(len);
@@ -205,13 +155,10 @@ function updateRoute() {
   if (mascot) {
     mascot.position(p.x, p.y);
 
-    let pose: Pose = 'wave';
-    for (const t of poseTops) if (t.top <= p.y) pose = t.pose;
-    mascot.setPose(pose);
+    mascot.setPose(sectionAt(poseTops, p.y, 'wave'));
 
     // Pip wears the colour of the line it is travelling on.
-    let line = lineChanges[0]?.line ?? 'experience';
-    for (const change of lineChanges) if (change.y <= p.y + 1) line = change.line;
+    const line = lineAt(lineChanges, p.y);
     if (line !== currentLine) {
       currentLine = line;
       mascotEl?.style.setProperty('--route', `var(--l-${line})`);
