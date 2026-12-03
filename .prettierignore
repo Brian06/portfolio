@@ -1,0 +1,8 @@
+dist
+.astro
+pnpm-lock.yaml
+.agents
+.claude
+README.md
+AGENTS.md
+skills-lock.json

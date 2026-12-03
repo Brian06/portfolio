@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import ProjectArt from '../projects/ProjectArt.astro';
+import Stage from '../route/Stage.astro';
+import Stop from '../route/Stop.astro';
+import Tags from '../ui/Tags.astro';
+import TextLink from '../ui/TextLink.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Stage
+  id="projects"
+  line="projects"
+  title="Personal projects"
+  sub="Personal projects with the source code available on GitHub."
+  side="r"
+>
+  <ul class="grid gap-[clamp(3.5rem,7vw,5.5rem)]">
+    {projects.map(({ data: project }) => (
+      <li
+        class="relative grid grid-cols-1 items-center gap-[clamp(1.5rem,4vw,3rem)] lg:grid-cols-2"
+        data-card
+      >
+        <Stop side="r" class="top-4 lg:top-1/2" />
+        <div class="aspect-16/10 overflow-hidden rounded-[10px] border-2 border-route/25 bg-surface">
+          {project.screenshot ? (
+            <Image
+              src={project.screenshot}
+              alt={`The ${project.title} home page`}
+              widths={[480, 720, 1080]}
+              sizes="(min-width: 52rem) 34rem, 100vw"
+              class="size-full object-cover object-top"
+            />
+          ) : (
+            <ProjectArt kind={project.art} />
+          )}
+        </div>
+        <div class="flex flex-col items-start gap-3">
+          <h3 class="font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.08] font-extrabold tracking-[-0.02em]">
+            {project.title}
+          </h3>
+          <p class="max-w-[48ch] text-muted">{project.description}</p>
+          <Tags items={project.tags} />
+          {(project.source || project.live) && (
+            <p class="mt-1 flex gap-6">
+              {project.source && (
+                <TextLink href={project.source} srContext={`for ${project.title}`}>
+                  Source code
+                </TextLink>
+              )}
+              {project.live && (
+                <TextLink href={project.live} srContext={`for ${project.title}`}>
+                  Live site
+                </TextLink>
+              )}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Stage>

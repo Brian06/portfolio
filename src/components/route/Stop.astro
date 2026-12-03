@@ -1,0 +1,40 @@
+---
+// A station on the route. The route script joins every [data-stop] in page
+// order and sets data-reached once the line gets there. Stations take the
+// colour of the line they sit on (--route, set by their section).
+import type { Side } from './Leg.astro';
+
+interface Props {
+  /** The rail of the leg the stop belongs to. */
+  side: Side;
+  /** point: a job or project · section: an interchange at a section title · end: the terminus */
+  kind?: 'point' | 'section' | 'end';
+  /** Vertical position within the parent, e.g. `top-1/2`. */
+  class?: string;
+}
+
+const { side, kind = 'point', class: className } = Astro.props;
+
+// Like a printed map: a white station ringed in its line's colour, and a
+// bigger interchange ringed in ink where a new section (line) begins.
+const shape = {
+  point: 'size-[17px] border-[3.5px] border-route/35 data-reached:border-route',
+  section: 'size-[26px] border-[4.5px] border-ink/30 data-reached:border-ink',
+  end: 'size-[30px] border-[5px] border-ink/30 data-reached:border-ink data-reached:bg-route',
+}[kind];
+
+const position =
+  side === 'l'
+    ? '-left-rail -translate-x-1/2'
+    : 'max-md:-left-rail max-md:-translate-x-1/2 md:-right-rail md:translate-x-1/2';
+---
+
+<span
+  class:list={[
+    'absolute z-3 -translate-y-1/2 rounded-full bg-surface transition-[border-color,background-color] duration-350 ease-out-quint',
+    shape,
+    position,
+    className,
+  ]}
+  data-stop
+></span>

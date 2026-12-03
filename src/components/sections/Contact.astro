@@ -1,0 +1,66 @@
+---
+import Stage from '../route/Stage.astro';
+import Button from '../ui/Button.astro';
+import TextLink from '../ui/TextLink.astro';
+import { site } from '../../site.config';
+
+const year = new Date().getFullYear();
+const links = [...site.socials, ...(site.cv ? [{ label: 'Download CV', href: site.cv }] : [])];
+const linkedIn = site.socials.find((social) => social.label === 'LinkedIn');
+---
+
+<Stage
+  id="contact"
+  line="contact"
+  title="Have a project or opportunity in mind?"
+  sub="Please send me a brief message describing what you are working on, and I will reply as soon as I can."
+  side="r"
+  end
+>
+  {site.email ? (
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-4" data-copy-scope>
+      <a
+        class="font-display text-[clamp(1.15rem,3vw,2.1rem)] font-bold wrap-anywhere text-ink underline decoration-route decoration-[3px] underline-offset-[0.22em] hover:decoration-[5px]"
+        href={`mailto:${site.email}`}
+        data-copy-text
+      >
+        {/* If it has to wrap, wrap before the @ rather than mid-word. */}
+        {site.email.split('@')[0]}
+        <wbr />@{site.email.split('@')[1]}
+      </a>
+      <Button
+        variant="ghost"
+        data-copy={site.email}
+        data-copy-done="Address copied"
+        data-copy-selected="Address selected"
+      >
+        <span data-copy-label>Copy address</span>
+      </Button>
+      <span class="sr-only" role="status" data-copy-status />
+    </div>
+  ) : (
+    linkedIn && (
+      <Button href={linkedIn.href} target="_blank" rel="noopener noreferrer">
+        Contact me on LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+      </Button>
+    )
+  )}
+
+  <ul class="mt-9 flex flex-wrap gap-x-7 gap-y-2">
+    {links.map((link) => (
+      <li>
+        <TextLink href={link.href}>{link.label}</TextLink>
+      </li>
+    ))}
+  </ul>
+
+  <footer
+    slot="after"
+    class="relative z-2 mt-[clamp(5rem,10vw,8rem)] flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line pt-6 text-[0.875rem] text-muted"
+  >
+    <p>
+      © {year} {site.shortName}
+    </p>
+    <TextLink href="#top">Back to the start</TextLink>
+  </footer>
+</Stage>

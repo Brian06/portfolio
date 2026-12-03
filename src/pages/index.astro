@@ -1,11 +1,77 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/layout/Header.astro';
+import Mascot from '../components/route/Mascot.astro';
+import MascotPlayful from '../components/route/MascotPlayful.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Experience from '../components/sections/Experience.astro';
+import Projects from '../components/sections/Projects.astro';
+import Technologies from '../components/sections/Technologies.astro';
+import Contact from '../components/sections/Contact.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Which Pip walks the route: 'formal' (current) or 'playful' (the rounder one).
+const MASCOT = 'formal' as 'formal' | 'playful';
 ---
 
 <Layout>
-	<Welcome />
+  <Header />
+  <!--
+    The route: one line draws itself down the page as you scroll, through
+    every [data-stop] in document order. Sections alternate between the
+    right and left rails (the `side` of each Stage), so keep that alternation
+    when reordering them, along with `nav` in site.config.ts and POSES in
+    route.ts.
+  -->
+  <main id="main" class="relative" data-journey>
+    <svg
+      class="pointer-events-none absolute top-0 left-0 z-1 overflow-visible"
+      aria-hidden="true"
+      focusable="false"
+      data-route
+    >
+      <!-- Each section's stretch of the line in its own colour. The route
+           script fills in the colour stops once it knows where sections are. -->
+      <defs>
+        <linearGradient
+          id="route-lines"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="1"
+          data-route-lines
+        ></linearGradient>
+      </defs>
+      <!-- The whole map, faint; then the stretch already travelled, painted in. -->
+      <path
+        class="fill-none opacity-20 dark:opacity-25"
+        stroke="url(#route-lines)"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        data-route-plan
+      ></path>
+      <path
+        class="fill-none"
+        stroke="url(#route-lines)"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        data-route-done
+      ></path>
+    </svg>
+    {MASCOT === 'playful' ? <MascotPlayful /> : <Mascot />}
+
+    <Hero />
+    <About />
+    <Experience />
+    <Projects />
+    <Technologies />
+    <Contact />
+  </main>
 </Layout>
+
+<script>
+  import '../scripts/route';
+</script>

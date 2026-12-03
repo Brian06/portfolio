@@ -1,0 +1,117 @@
+[
+  {
+    "title": "Staff Engineer",
+    "company": "The Lifetime Value Company",
+    "start": "2024-01",
+    "leadership": ["Tech lead", "Manages senior engineers", "Product Engineer"],
+    "technologies": [
+      "Claude Code",
+      "Cursor",
+      "Zapier",
+      "GitHub Actions",
+      "Docker",
+      "Vite",
+      "React",
+      "Astro",
+      "Tailwind CSS",
+      "Vitest",
+      "Lit",
+      "TypeScript"
+    ],
+    "points": [
+      "Act as product manager of a technical team, as a Product Engineer (since January 2026).",
+      "Develop the team's AI harness.",
+      "Develop component libraries.",
+      "Evaluate and research new technologies, and lead knowledge-sharing meetings.",
+      "Have also managed other developers since January 2021 and led different teams as tech lead since January 2022."
+    ],
+    "id": "the-lifetime-value-company-staff-engineer",
+    "order": 1
+  },
+  {
+    "title": "Senior Engineer",
+    "company": "The Lifetime Value Company",
+    "start": "2022-01",
+    "end": "2023-12",
+    "leadership": ["Tech lead", "Managed junior and mid-level engineers"],
+    "technologies": [
+      "JavaScript",
+      "TypeScript",
+      "Bootstrap 4",
+      "GSAP",
+      "Web Components",
+      "Lit",
+      "Jest",
+      "GitHub Actions"
+    ],
+    "points": [
+      "Created shared components and A/B tests.",
+      "Evaluated new technologies and led knowledge-sharing meetings.",
+      "Wrote unit tests and created animations."
+    ],
+    "id": "the-lifetime-value-company-senior-engineer",
+    "order": 2
+  },
+  {
+    "title": "Mid Engineer",
+    "company": "The Lifetime Value Company",
+    "start": "2021-01",
+    "end": "2021-12",
+    "leadership": ["Managed junior engineers"],
+    "technologies": ["JavaScript", "jQuery", "GSAP", "Bootstrap 3"],
+    "points": ["Created A/B tests and animations.", "Resolved bugs."],
+    "id": "the-lifetime-value-company-mid-engineer",
+    "order": 3
+  },
+  {
+    "title": "Junior Engineer",
+    "company": "The Lifetime Value Company",
+    "start": "2018-08",
+    "end": "2020-12",
+    "technologies": ["JavaScript", "jQuery", "Bootstrap 3"],
+    "points": ["Created A/B tests.", "Resolved bugs."],
+    "id": "the-lifetime-value-company-junior-engineer",
+    "order": 4
+  },
+  {
+    "title": "Junior Engineer",
+    "company": "Avantica",
+    "project": "Credit Sesame",
+    "start": "2017-12",
+    "end": "2018-07",
+    "technologies": ["Spring Boot", "Java", "JavaScript", "jQuery"],
+    "points": [
+      "Developed new features from the backend to the frontend.",
+      "Created demos for users.",
+      "Handled users' credit scores."
+    ],
+    "id": "avantica-credit-sesame-junior-fullstack-developer",
+    "order": 5
+  },
+  {
+    "title": "Junior Engineer",
+    "company": "Avantica",
+    "project": "Agilysys",
+    "start": "2017-08",
+    "end": "2017-12",
+    "technologies": ["AngularJS"],
+    "points": ["Improved and maintained frontend widgets.", "Fixed bugs.", "Wrote unit tests."],
+    "id": "avantica-agilysys-junior-frontend-developer",
+    "order": 6
+  },
+  {
+    "title": "Junior Engineer",
+    "company": "Avantica",
+    "project": "Dashboard",
+    "start": "2017-06",
+    "end": "2017-08",
+    "technologies": ["React", "Bootstrap 3", "Node.js", "Express", "Jenkins"],
+    "points": [
+      "Developed the graphical interface.",
+      "Retrieved data from Jenkins and exposed it through endpoints consumed by the frontend.",
+      "Integrated APIs."
+    ],
+    "id": "avantica-dashboard-junior-fullstack-developer",
+    "order": 7
+  }
+]

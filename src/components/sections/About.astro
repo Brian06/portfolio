@@ -1,0 +1,46 @@
+---
+import Stage from '../route/Stage.astro';
+import { site } from '../../site.config';
+
+const facts = [
+  { term: 'Role', detail: site.role },
+  { term: 'Company', detail: site.company },
+  { term: 'Experience', detail: `${site.yearsOfExperience} years` },
+  { term: 'Leadership', detail: 'Managing engineers since 2021, tech lead since 2022' },
+  { term: 'Focus', detail: 'Tech leadership, AI harness, developer tooling' },
+  { term: 'Education', detail: `${site.education.degree}, ${site.education.school}` },
+  { term: 'Location', detail: site.location },
+  {
+    term: 'Recognition',
+    detail: 'Core Values Award, Be All In (2025); Department All-Stars, Engineering (2024)',
+  },
+];
+---
+
+<Stage id="about" line="about" title="About" side="r">
+  <div class="grid gap-6">
+    <p class="max-w-[32ch] font-display text-[clamp(1.45rem,2.5vw,2.05rem)] leading-[1.3] font-medium tracking-[-0.01em]">
+      I am a Staff Engineer with 10 years of experience in software engineering. I began as a junior
+      developer at Avantica in 2017 and joined The Lifetime Value Company in 2018, where I
+      progressed from Junior to Staff Engineer through technical leadership and people management.
+    </p>
+    <p class="max-w-[60ch] text-muted">
+      My current focus is the AI harness for my team: the tooling and automation that make AI a
+      dependable part of how we build software. I work as a tech lead, manage senior engineers,
+      develop component libraries and evaluate new technologies for the organization.
+    </p>
+    <p class="max-w-[60ch] text-muted">
+      Since January 2026 I have also worked as a Product Engineer, acting as product manager of a
+      technical team so that engineering decisions stay connected to product goals. I have managed
+      developers since 2021 and regularly lead knowledge-sharing sessions.
+    </p>
+    <dl class="mt-6 grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-x-8 gap-y-5 border-t-2 border-route/25 pt-7">
+      {facts.map(({ term, detail }) => (
+        <div>
+          <dt class="text-[0.875rem] text-muted">{term}</dt>
+          <dd class="mt-[0.15rem] font-display leading-[1.35] font-bold">{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Stage>

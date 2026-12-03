@@ -1,23 +1,45 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
+import BaseHead from '../components/seo/BaseHead.astro';
+import { site } from '../site.config';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+type Props = import('astro/types').ComponentProps<typeof BaseHead>;
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <!--
+      Runs before first paint: applies a saved theme (no flash of the wrong one)
+      and opts into motion only when the reader allows it, so nothing is ever
+      hidden from people who asked for reduced motion or have JS disabled.
+    -->
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      } catch {}
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        // Safety net: if the page script never starts (failed download, blocked,
+        // or an error), drop the hidden starting states so nothing stays invisible.
+        setTimeout(() => {
+          if (!document.documentElement.hasAttribute('data-ready'))
+            document.documentElement.classList.remove('motion');
+        }, 5000);
+      }
+    </script>
+    <BaseHead {...props} />
+  </head>
+  <body>
+    <a
+      class="fixed top-3 left-3 z-100 -translate-y-[200%] rounded-md bg-ink px-4 py-2 text-bg focus-visible:translate-y-0"
+      href="#main"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

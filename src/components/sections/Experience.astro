@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Stage from '../route/Stage.astro';
+import Stop from '../route/Stop.astro';
+import Tags from '../ui/Tags.astro';
+
+// A journey runs forwards in time, so the oldest role comes first.
+const jobs = (await getCollection('experience')).sort((a, b) => b.data.order - a.data.order);
+
+const formatMonth = (value: string) =>
+  new Date(`${value}-01T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+{jobs.length > 0 && (
+  <Stage
+    id="experience"
+    line="experience"
+    title="Experience"
+    sub="From my first role in 2017 to the work I do today."
+    side="l"
+  >
+    <ol class="grid gap-[clamp(3.5rem,7vw,5.5rem)]">
+      {jobs.map(({ data: job }) => (
+        <li class="relative max-w-[44rem]">
+          <Stop side="l" class="top-[0.8em]" />
+          <p class="font-display font-bold text-route">
+            <time datetime={job.start}>{formatMonth(job.start)}</time> to{' '}
+            {job.end ? <time datetime={job.end}>{formatMonth(job.end)}</time> : 'present'}
+          </p>
+          <h3 class="mt-[0.35rem] font-display text-[clamp(1.5rem,2.6vw,2.05rem)] leading-[1.12] font-extrabold tracking-[-0.02em]">
+            {job.title}
+          </h3>
+          <p class="mt-1 text-muted">
+            <span class="font-semibold text-ink">{job.company}</span>
+            {job.project && `, on the ${job.project} project`}
+          </p>
+          {job.leadership.length > 0 && (
+            <ul class="mt-3 flex flex-wrap gap-2" aria-label="Leadership">
+              {job.leadership.map((role) => (
+                <li class="rounded-full bg-route px-3 pt-[0.3rem] pb-[0.2rem] font-display text-[0.875rem] leading-[1.4] font-bold text-on-route">
+                  {role}
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul class="mt-[1.1rem] grid max-w-[60ch] gap-[0.55rem]">
+            {job.points.map((point) => (
+              <li class="relative pl-[1.1rem] text-muted before:absolute before:top-[0.72em] before:left-0 before:size-[6px] before:rounded-full before:bg-route/45">
+                {point}
+              </li>
+            ))}
+          </ul>
+          {job.technologies.length > 0 && <Tags items={job.technologies} class="mt-[0.9rem]" />}
+        </li>
+      ))}
+    </ol>
+  </Stage>
+)}

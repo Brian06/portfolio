@@ -1,1 +1,208 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/* ------------------------------------------------------------------
+   Tokens
+   The page is drawn as a transit map: a quiet light map with slate ink,
+   and one coloured line per section. Light is the base; dark (a night
+   map) applies from the system setting unless the reader chose light,
+   and always when they chose dark. Components use them through Tailwind (bg-surface,
+   text-muted, border-line-strong, fill-route…).
+------------------------------------------------------------------- */
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --ink: #18212b;
+  --muted: #56616d;
+  --line: #dde2e5;
+  --line-strong: #b7c0c7;
+  --dot: rgba(24, 33, 43, 0.42);
+
+  /* One colour per line of the map, one line per section. Dark enough to
+     carry text on the light map, except amber, which never carries text. */
+  --l-about: #d4352a;
+  --l-experience: #0067c5;
+  --l-projects: #00813f;
+  --l-technologies: #e8a100;
+  --l-contact: #7b3fa6;
+
+  /* --route is the colour of the line being read. Each section sets it to its
+     own line; outside them it is the Experience blue. */
+  --route: var(--l-experience);
+  --on-route: #ffffff;
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --rail-gap: clamp(2.25rem, 6vw, 5rem);
+  --nav-h: 4.5rem;
+  color-scheme: light;
+}
+
+/* The night map */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1726;
+    --surface: #15203a;
+    --ink: #ecf1f7;
+    --muted: #9daabb;
+    --line: #243249;
+    --line-strong: #3a4a66;
+    --dot: rgba(236, 241, 247, 0.4);
+    --l-about: #ff7466;
+    --l-experience: #4da6ff;
+    --l-projects: #3bd487;
+    --l-technologies: #ffc53d;
+    --l-contact: #c38cf0;
+    --on-route: #0e1726;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1726;
+  --surface: #15203a;
+  --ink: #ecf1f7;
+  --muted: #9daabb;
+  --line: #243249;
+  --line-strong: #3a4a66;
+  --dot: rgba(236, 241, 247, 0.4);
+  --l-about: #ff7466;
+  --l-experience: #4da6ff;
+  --l-projects: #3bd487;
+  --l-technologies: #ffc53d;
+  --l-contact: #c38cf0;
+  --on-route: #0e1726;
+  color-scheme: dark;
+}
+
+/* On phones the route keeps to the left, with a narrower gap for Pip. */
+@media (width < 48rem) {
+  :root {
+    --rail-gap: 2.6rem;
+  }
+}
+
+/* `dark:` follows the same rule as the tokens: an explicit choice wins, else the system. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+/* `motion:` applies only when the reader allows motion (see Layout.astro),
+   so hidden starting states never hide content otherwise. */
+@custom-variant motion (&:where(.motion *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-route: var(--route);
+  --color-on-route: var(--on-route);
+
+  /* One family for everything, self-hosted through Astro's font API */
+  --font-display: var(--font-overpass), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-text: var(--font-overpass), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --spacing-gutter: var(--gutter);
+  --spacing-rail: var(--rail-gap);
+  --spacing-nav: var(--nav-h);
+}
+
+@theme {
+  /* md: below it the route moves to the left rail
+     lg: below it the navbar collapses into a menu and projects stack
+     xl: below it the hero and technologies go to a single column */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 52rem;
+  --breakpoint-xl: 62rem;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Hero entrance. --i staggers the items. */
+  --animate-rise-in: rise-in 1.4s var(--ease-out-expo) calc(0.15s + var(--i, 0) * 0.12s) both;
+  --animate-fade-up: fade-up 1s var(--ease-out-expo) calc(0.55s + var(--i, 0) * 0.1s) both;
+
+  @keyframes rise-in {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+/* Centred page column */
+@utility wrap {
+  width: min(100% - 2 * var(--gutter), 70rem);
+  margin-inline: auto;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  html {
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--route);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--route);
+    color: var(--on-route);
+  }
+}
+
+/* Smooth theme switch, applied for a moment by the toggle. It has to reach
+   every element, so it stays here rather than in the markup. */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

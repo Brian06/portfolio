@@ -1,0 +1,104 @@
+[
+  {
+    "id": "front-end",
+    "order": 1,
+    "heading": "Front end",
+    "items": [
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "TypeScript"
+      },
+      {
+        "name": "React"
+      },
+      {
+        "name": "Astro"
+      },
+      {
+        "name": "Lit"
+      },
+      {
+        "name": "Web Components"
+      },
+      {
+        "name": "Tailwind CSS"
+      },
+      {
+        "name": "GSAP"
+      },
+      {
+        "name": "Vue"
+      },
+      {
+        "name": "AngularJS"
+      },
+      {
+        "name": "jQuery"
+      },
+      {
+        "name": "Bootstrap"
+      }
+    ]
+  },
+  {
+    "id": "back-end",
+    "order": 2,
+    "heading": "Back end",
+    "items": [
+      {
+        "name": "Node.js"
+      },
+      {
+        "name": "Express"
+      },
+      {
+        "name": "Java"
+      },
+      {
+        "name": "Spring Boot"
+      }
+    ]
+  },
+  {
+    "id": "tooling-and-ai",
+    "order": 3,
+    "heading": "Tooling and AI",
+    "items": [
+      {
+        "name": "Claude Code"
+      },
+      {
+        "name": "Cursor"
+      },
+      {
+        "name": "Zapier"
+      },
+      {
+        "name": "GitHub Actions"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "Vite"
+      },
+      {
+        "name": "Vitest"
+      },
+      {
+        "name": "Jest"
+      },
+      {
+        "name": "Playwright"
+      },
+      {
+        "name": "Jenkins"
+      },
+      {
+        "name": "Git"
+      }
+    ]
+  }
+]
