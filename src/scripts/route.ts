@@ -87,9 +87,15 @@ function buildRoute() {
   svg.setAttribute('width', String(box.width));
   svg.setAttribute('height', String(box.height));
 
-  const points = stops.map((stop) => {
+  // When the line moves to a new leg, it may only cross over once it is past
+  // the bottom of the leg it leaves, so it never runs over that content.
+  const legs = stops.map((stop) => stop.closest<HTMLElement>('[data-leg]'));
+  const points = stops.map((stop, i) => {
     const r = stop.getBoundingClientRect();
-    return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+    const prev = legs[i - 1];
+    const clear =
+      prev && prev !== legs[i] ? prev.getBoundingClientRect().bottom - box.top : undefined;
+    return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, clear };
   });
   stopYs = points.map((p) => p.y);
   if (!points.length) return;

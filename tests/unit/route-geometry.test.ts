@@ -52,6 +52,15 @@ describe('routePath', () => {
     }
   });
 
+  it('starts the crossing below the content it leaves', () => {
+    const a = { x: 40, y: 0 };
+    const b = { x: 900, y: 1000, clear: 850 };
+    const [, leave] = endpoints(routePath([a, b]));
+    // leave: where the first bend starts, still on a's rail.
+    expect(leave.x).toBe(a.x);
+    expect(leave.y).toBeGreaterThanOrEqual(850);
+  });
+
   it('caps the diagonal at 260px tall however far apart the stops are', () => {
     const d = routePath([
       { x: 40, y: 0 },

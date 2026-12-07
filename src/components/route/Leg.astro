@@ -13,6 +13,7 @@ const { side, class: className } = Astro.props;
 
 <div
   class:list={['relative z-2', side === 'l' ? 'ml-rail' : 'max-md:ml-rail md:mr-rail', className]}
+  data-leg
 >
   <slot />
 </div>
