@@ -3,14 +3,23 @@
  * tested. src/scripts/route.ts measures the page and feeds the numbers in.
  */
 
-export type Point = { x: number; y: number };
+export type Point = {
+  x: number;
+  y: number;
+  /**
+   * When the line crosses to this stop from the other rail: the page height
+   * the crossing must stay below, i.e. the bottom of the content it leaves.
+   */
+  clear?: number;
+};
 export type LineChange = { y: number; line: string };
 export type Sample = { len: number; y: number };
 
 /**
  * SVG path data through every stop, like a metro map: straight runs joined by
  * short rounded bends. When two stops sit on different rails the line crosses
- * on one straight diagonal, in the band just above the second stop.
+ * on one straight diagonal, in the band just above the second stop, and
+ * below the second stop's `clear` height so it never runs over content.
  */
 export function routePath(points: Point[]): string {
   if (!points.length) return '';
@@ -22,14 +31,16 @@ export function routePath(points: Point[]): string {
       d += ` L${b.x} ${b.y}`;
       continue;
     }
-    const span = b.y - a.y;
+    // The crossing starts no higher than the content it leaves allows.
+    const top = Math.min(b.y, Math.max(a.y, b.clear ?? a.y));
+    const span = b.y - top;
     const turn = Math.min(260, span * 0.6);
     const y1 = b.y - turn - Math.min(40, span * 0.15);
     const y2 = y1 + turn;
     const dx = b.x - a.x;
     const dy = y2 - y1;
     const len = Math.hypot(dx, dy);
-    const r = Math.min(28, (y1 - a.y) * 0.9, (b.y - y2) * 0.9, len / 3);
+    const r = Math.min(28, (y1 - top) * 0.9, (b.y - y2) * 0.9, len / 3);
     const ux = (dx / len) * r;
     const uy = (dy / len) * r;
     d += ` L${a.x} ${y1 - r} Q${a.x} ${y1} ${a.x + ux} ${y1 + uy}`;
