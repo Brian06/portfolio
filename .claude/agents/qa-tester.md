@@ -1,0 +1,1 @@
+../../.agents/custom/agents/qa-tester.md

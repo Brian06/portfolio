@@ -29,3 +29,6 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+
+# Scratch space for agents and throwaway scripts
+.tmp/
